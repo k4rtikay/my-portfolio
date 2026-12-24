@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) {
+    .hand {
+        transform-origin: 42px 18px;
+        animation: wave 3s ease-in-out infinite;
+    }
+
+    .eyes {
+        transform-origin: 21px 11px;
+        animation: blink 6s ease-in-out infinite;
+    }
+}
+
+@keyframes wave {
+    0%, 74%, 100% { transform: rotate(0); }
+    80%, 92% { transform: rotate(-22deg); }
+    86%, 97% { transform: rotate(12deg); }
+}
+
+@keyframes blink {
+    0%, 66%, 69%, 100% { transform: scaleY(1); }
+    67.5% { transform: scaleY(0.12); }
+}
