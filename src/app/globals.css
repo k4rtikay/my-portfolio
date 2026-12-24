@@ -86,6 +86,37 @@ html {
   scroll-behavior: smooth;
 }
 
+:root:active-view-transition * {
+  transition: none;
+}
+
+::view-transition-group(root) {
+  animation-duration: 180ms;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-timing-function: ease-in-out;
+}
+
+/* Keep the live icon visible throughout its Motion morph. */
+::view-transition-group(theme-icon),
+::view-transition-new(theme-icon) {
+  animation: none;
+}
+
+::view-transition-old(theme-icon) {
+  display: none;
+}
+
+@supports not (view-transition-name: root) {
+  @media (prefers-reduced-motion: no-preference) {
+    body, .text-foreground, .text-muted-foreground, .bg-background, [data-tegaki="root"] {
+      transition: color 180ms ease-in-out, background-color 180ms ease-in-out, filter 180ms ease-in-out;
+    }
+  }
+}
+
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
   line-height: 1.7;

@@ -1,6 +1,10 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { HTMLMotionProps, motion } from 'motion/react';
+import { Menu } from 'lucide-react';
+import { useTheme } from 'next-themes';
+import { useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
+import { useReducedMotion, type HTMLMotionProps, motion } from 'motion/react';
 
 export const GRADIENT_ANGLES = {
   top: 0,
@@ -62,37 +66,85 @@ export function ProgressiveBlur({
   );
 }
 
+const glassButton = cn(
+  'pointer-events-auto grid size-11 place-items-center rounded-full border text-foreground',
+  'border-white/80 bg-white/35 shadow-[0_3px_14px_#10274714,inset_0_1px_1px_#ffffff70]',
+  'backdrop-blur-xl backdrop-saturate-150 dark:border-white/20 dark:bg-white/10',
+  'dark:shadow-[0_3px_14px_#0003,inset_0_1px_1px_#ffffff20]',
+  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring'
+);
+
+// Matching cubic segments let Motion interpolate the silhouette directly.
+const moon = 'M10 3 C8 10 14 16 21 14 C20 18 16 21 12 21 C7 21 3 17 3 12 C3 8 6 4 10 3 Z';
+const sun = 'M12 7 C14.76 7 17 9.24 17 12 C17 14.76 14.76 17 12 17 C9.24 17 7 14.76 7 12 C7 9.24 9.24 7 12 7 Z';
+
+const emptySubscribe = () => () => {};
+const themeDuration = 180;
+
+function ThemeToggle() {
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const dark = resolvedTheme === 'dark';
+  const reduceMotion = useReducedMotion();
+  const transition = { duration: reduceMotion ? 0 : themeDuration / 1000, ease: 'easeInOut' as const };
+
+  function toggleTheme() {
+    const next = dark ? 'light' : 'dark';
+    if (reduceMotion || !document.startViewTransition) {
+      setTheme(next);
+      return;
+    }
+
+    // Capture the whole page together, including canvas ink and SVG fills.
+    document.startViewTransition(() => {
+      flushSync(() => setTheme(next));
+    });
+  }
+
+  // The saved theme is only available in the browser.
+  if (!mounted) return <span className="size-11" aria-hidden="true" />;
+
+  return (
+    <button
+      type="button"
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={toggleTheme}
+      className={cn(glassButton, 'cursor-pointer hover:bg-white/55 dark:hover:bg-white/15 motion-safe:transition motion-safe:active:scale-95')}
+    >
+      <svg aria-hidden="true" className="[view-transition-name:theme-icon]" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <motion.path initial={false} animate={{ d: dark ? sun : moon }} transition={transition} />
+        <motion.g
+          initial={false}
+          animate={{ opacity: dark ? 1 : 0, rotate: dark ? 0 : -45, scale: dark ? 1 : 0.55 }}
+          transition={transition}
+          style={{ transformOrigin: '12px 12px' }}
+        >
+          {Array.from({ length: 8 }, (_, i) => (
+            <path key={i} d="M12 2v2" transform={`rotate(${i * 45} 12 12)`} />
+          ))}
+        </motion.g>
+      </svg>
+    </button>
+  );
+}
 
 export function Header() {
-    
-    const layers = [
-        { blur: 0.15, start: 0, end: 0 },
-        { blur: 0.25, start: 5, end: 5 },
-        { blur: 0.35, start: 10, end: 10 },
-        { blur: 0.45, start: 15, end: 15 },
-        { blur: 0.55, start: 20, end: 20 },
-        { blur: 0.65, start: 25, end: 25 },
-        { blur: 0.75, start: 30, end: 30 },
-        { blur: 0.85, start: 35, end: 35 },
-        { blur: 0.95, start: 40, end: 40 },
-        { blur: 1.05, start: 45, end: 45 },
-        { blur: 1.15, start: 50, end: 50 },
-        { blur: 1.25, start: 55, end: 55 },
-        { blur: 1.35, start: 60, end: 60 },
-    ];
-
-    return (
-        <header
-            className="fixed top-0 left-0 right-0 z-60 pointer-events-none"
-            aria-hidden="true"
-            style={{ height: 80 }}
-        >
-            <ProgressiveBlur
-                direction="top"
-                blurLayers={15}
-                blurIntensity={0.3}
-                className="h-full"
-            />
-        </header>
-    );
+  return (
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-60 h-20">
+      <ProgressiveBlur
+        direction="top"
+        blurLayers={15}
+        blurIntensity={0.3}
+        className="absolute inset-0 z-0"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 flex justify-between px-4 pt-4 sm:px-6 lg:px-8 lg:pt-5">
+        <button type="button" className={glassButton} aria-label="Menu" disabled>
+          <Menu size={20} aria-hidden="true" />
+        </button>
+        <ThemeToggle />
+      </div>
+    </header>
+  );
 }

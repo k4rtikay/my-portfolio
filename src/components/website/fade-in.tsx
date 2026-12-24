@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { cn } from "@/lib/utils";
 
 interface FadeInProps {
     children: React.ReactNode;
@@ -9,16 +10,10 @@ interface FadeInProps {
 }
 
 export function FadeIn({ children, delay = 0, className }: FadeInProps) {
-    const prefersReducedMotion = useReducedMotion();
-
     return (
         <motion.div
-            className={className}
-            initial={
-                prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: 20 }
-            }
+            className={cn("motion-reduce:transform-none!", className)}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
                 type: "spring",
