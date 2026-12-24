@@ -65,13 +65,13 @@ export function ProjectRow({ project, index }: ProjectRowProps) {
                             className="rounded-xs w-4 h-4"
                         />
                     </motion.div>
-                    <h3 className="text-sm text-foreground group-hover:text-primary group-focus-visible:text-primary transition-colors duration-240 ease-out">
+                    <h3 className="text-sm text-foreground group-hover:text-primary-text group-focus-visible:text-primary-text transition-colors duration-240 ease-out">
                         {project.name}
                     </h3>
                 </div>
                 <div className="flex items-center gap-2">
                     {project.wip && (
-                        <span className="text-[11px] font-semibold tracking-wider uppercase text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-500/15 px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-400/20">
+                        <span className="text-[11px] font-semibold tracking-wider uppercase text-primary-text bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
                             WIP
                         </span>
                     )}

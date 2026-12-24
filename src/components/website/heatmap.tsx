@@ -6,8 +6,8 @@ import { useSyncExternalStore } from "react";
 import { motion } from "motion/react";
 
 const heatmapTheme = {
-    light: ["#f8fafc", "#fde68a", "#f59e0b", "#ea580c", "#9a3412"],
-    dark: ["#161b22", "#7c2d12", "#c2410c", "#ea580c", "#fb923c"],
+    light: ["#e4e9ef", "#b6d9ff", "#66afff", "var(--primary)", "var(--primary-text)"],
+    dark: ["#212832", "#103d70", "#075db4", "var(--primary)", "var(--primary-text)"],
 };
 
 const emptySubscribe = () => () => {};
