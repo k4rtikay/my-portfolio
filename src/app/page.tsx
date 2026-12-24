@@ -9,13 +9,14 @@ import {
 } from "@/components/website";
 import { FadeIn } from "@/components/website/fade-in";
 import { Header } from "@/components/website/header";
+import { Banner } from "@/components/website/banner";
 
 export default function Home() {
     return (
         <div className="min-h-screen w-full selection:bg-primary-text selection:text-background">
-            <div className="absolute top-0 z-[-2] h-screen w-full bg-background bg-[radial-gradient(100%_50%_at_50%_0%,color-mix(in_srgb,var(--primary)_14%,transparent)_0,transparent_55%)]" />
             <Header />
-            <main className="mx-auto text-sm w-full max-w-[600px] space-y-12 px-4 md:px-0 py-24 md:py-32 flex-1">
+            <Banner />
+            <main className="mx-auto text-sm w-full max-w-[600px] space-y-12 px-4 md:px-0 pb-24 md:pb-32">
                 <FadeIn delay={0}>
                     <div>
                         <Hero />
