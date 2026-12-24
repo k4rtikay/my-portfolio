@@ -9,11 +9,12 @@ export default function TegakiFont() {
 
     return (
         <TegakiRenderer
+            as="span"
             font={bundle}
             time={reduceMotion ? '100%' : { mode: 'uncontrolled', speed: 8, loop: false }}
             // Keep the canvas ink stable and tint the finished drawing without replaying it.
-            className="dark:invert"
-            style={{ fontSize: 36, color: '#1d1d1f' }}
+            className="font-normal tracking-normal dark:brightness-150"
+            style={{ fontSize: 30, color: '#1767cc' }}
         >
             Kartikeya
         </TegakiRenderer>

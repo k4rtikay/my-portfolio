@@ -1,6 +1,5 @@
 import {
     Hero,
-    About,
     Projects,
     Contact,
     Footer,
@@ -17,13 +16,8 @@ export default function Home() {
             <Header />
             <Banner />
             <main className="mx-auto text-sm w-full max-w-[600px] space-y-12 px-4 md:px-0 pb-24 md:pb-32">
-                <FadeIn delay={0}>
-                    <div>
-                        <Hero />
-                        <div className="mt-8">
-                            <About />
-                        </div>
-                    </div>
+                <FadeIn delay={0} className="relative -mt-20 md:-mt-24">
+                    <Hero />
                 </FadeIn>
                 <FadeIn delay={0.2}>
                     <Work />
