@@ -1,22 +1,63 @@
-@media (prefers-reduced-motion: no-preference) {
-    .hand {
-        transform-origin: 42px 18px;
-        animation: wave 3s ease-in-out infinite;
-    }
+.squint {
+    opacity: 0;
+}
 
-    .eyes {
-        transform-origin: 21px 11px;
-        animation: blink 6s ease-in-out infinite;
-    }
+.blush {
+    opacity: 0.7;
+}
+
+[data-action="wave"] .hand {
+    transform-origin: 42px 18px;
+    animation: wave 780ms ease-in-out;
+}
+
+[data-action="blink"] .eyes {
+    transform-origin: 21px 11px;
+    animation: blink 180ms ease-in-out;
+}
+
+[data-action="happy"] .eyes {
+    animation: hideEyes 720ms ease-in-out;
+}
+
+[data-action="happy"] .squint,
+[data-action="happy"] .blush {
+    animation: brighten 720ms ease-in-out;
+}
+
+.face[data-action="happy"] {
+    animation: bounce 720ms ease-in-out;
+}
+
+.face[data-action="tilt"] {
+    transform-origin: 21px 12px;
+    animation: tilt 1100ms ease-in-out;
 }
 
 @keyframes wave {
-    0%, 74%, 100% { transform: rotate(0); }
-    80%, 92% { transform: rotate(-22deg); }
-    86%, 97% { transform: rotate(12deg); }
+    23%, 69% { transform: rotate(-22deg); }
+    46%, 88% { transform: rotate(12deg); }
 }
 
 @keyframes blink {
-    0%, 66%, 69%, 100% { transform: scaleY(1); }
-    67.5% { transform: scaleY(0.12); }
+    50% { transform: scaleY(0.12); }
+}
+
+@keyframes hideEyes {
+    12%, 84% { opacity: 0; }
+}
+
+@keyframes brighten {
+    12%, 84% { opacity: 1; }
+}
+
+@keyframes bounce {
+    23% { transform: translateY(-2px); }
+    46% { transform: translateY(0); }
+    68% { transform: translateY(-1.5px); }
+}
+
+@keyframes tilt {
+    22%, 68% { transform: rotate(8deg); }
+    89% { transform: rotate(-1.5deg); }
 }
