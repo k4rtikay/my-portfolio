@@ -84,7 +84,7 @@ export function ProjectRow({ project }: { project: Project }) {
                     className="block w-full cursor-pointer rounded-3xl p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-5"
                 >
                     <span className="flex items-center gap-2.5">
-                        <Image src={project.icon} alt="" width={20} height={20} className="size-5 rounded-md" />
+                        <Image src={project.icon} alt="" width={20} height={20} className="size-5 rounded-[4px]" />
                         <span className="text-[15px] font-semibold tracking-tight">{project.name}</span>
                         {project.wip && (
                             <Badge className="border-primary/20 bg-primary/10 text-[10px] tracking-wide text-primary-text">WIP</Badge>
