@@ -177,28 +177,29 @@ body {
 
 
 
-.heatmap-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
+.react-activity-calendar__scroll-container {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black var(--left-edge, 0px), black calc(100% - var(--right-edge, 0px)), transparent);
 }
 
-.heatmap-scroll:hover {
-  scrollbar-color: oklch(0.5 0 0 / 0.2) transparent;
+.react-activity-calendar__scroll-container[data-more-left] {
+  --left-edge: 20px;
 }
 
-.heatmap-scroll::-webkit-scrollbar {
-  height: 4px;
+.react-activity-calendar__scroll-container[data-more-right] {
+  --right-edge: 20px;
 }
 
-.heatmap-scroll::-webkit-scrollbar-track {
-  background: transparent;
+.react-activity-calendar rect[data-date] {
+  scroll-margin-inline: 20px;
 }
 
-.heatmap-scroll::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 2px;
+.react-activity-calendar rect[data-date]:is(:hover, :focus-visible) {
+  stroke: var(--foreground) !important;
+  outline: none;
 }
 
-.heatmap-scroll:hover::-webkit-scrollbar-thumb {
-  background: oklch(0.5 0 0 / 0.2);
+.react-activity-calendar__footer {
+  align-items: center;
+  margin-top: 4px;
 }

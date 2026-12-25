@@ -25,9 +25,7 @@ export default function Home() {
                 <FadeIn delay={0.3}>
                     <Projects />
                 </FadeIn>
-                <FadeIn delay={0.4}>
-                    <Activity />
-                </FadeIn>
+                <Activity />
                 <FadeIn delay={0.5}>
                     <Contact />
                 </FadeIn>
