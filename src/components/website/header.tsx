@@ -136,10 +136,10 @@ export function Header() {
         direction="top"
         blurLayers={15}
         blurIntensity={0.3}
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 mx-auto md:max-w-frame"
         aria-hidden="true"
       />
-      <div className="relative z-10 flex justify-between px-4 pt-4 sm:px-6 lg:px-8 lg:pt-5">
+      <div className="relative z-10 mx-auto flex justify-between px-4 pt-4 sm:px-6 md:max-w-content md:px-0 lg:pt-5">
         <button type="button" className={glassButton} aria-label="Menu" disabled>
           <Menu size={20} aria-hidden="true" />
         </button>

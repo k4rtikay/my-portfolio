@@ -1,11 +1,8 @@
 .banner {
     position: relative;
     pointer-events: none;
-    max-width: 70rem;
     height: clamp(13rem, 10rem + 13vw, 19rem);
-    margin-inline: auto;
-    --bottom-fade: linear-gradient(to bottom, black 30%, rgb(0 0 0 / 80%) 52%, rgb(0 0 0 / 10%) 90%, transparent);
-    mask-image: var(--bottom-fade);
+    mask-image: linear-gradient(to bottom, black 30%, rgb(0 0 0 / 80%) 52%, rgb(0 0 0 / 10%) 90%, transparent);
 }
 
 .sky {
@@ -22,19 +19,4 @@
         radial-gradient(ellipse 56% 94% at 78% 60%, #136ab0 0%, transparent 85%),
         radial-gradient(ellipse 66% 100% at 20% 0%, #253b84 0%, transparent 90%),
         linear-gradient(140deg, #152445, #093c76 56%, #141c36);
-}
-
-@media (min-width: 48rem) {
-    .banner {
-        mask-image: var(--bottom-fade), linear-gradient(to right, transparent, black 30% 70%, transparent);
-        mask-composite: intersect;
-    }
-
-    .banner::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        backdrop-filter: blur(16px);
-        mask-image: linear-gradient(to right, black, transparent 30% 70%, black);
-    }
 }

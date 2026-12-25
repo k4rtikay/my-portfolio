@@ -5,7 +5,7 @@ export function Footer() {
 
     return (
         <footer className="w-full border-t border-muted-foreground/10 py-4 px-4 md:px-0">
-            <div className="mx-auto max-w-[600px] flex items-center justify-between text-xs text-muted-foreground tracking-wide">
+            <div className="mx-auto max-w-[600px] md:max-w-content flex items-center justify-between text-xs text-muted-foreground tracking-wide">
                 <div className="flex items-center gap-2">
                     <span>© Kartikeya</span>
                     {/* <span>{year}</span> */}

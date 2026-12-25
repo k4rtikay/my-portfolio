@@ -60,7 +60,7 @@ function Screenshots({ project, reduced }: { project: Project; reduced: boolean 
                         key={image.src}
                         src={image}
                         alt={`${project.name} screenshot ${i + 1} of ${count}`}
-                        sizes="(max-width: 600px) 90vw, 558px"
+                        sizes="(max-width: 600px) 90vw, (min-width: 768px) 590px, 558px"
                         className="aspect-[2/1] w-full shrink-0 snap-center object-contain"
                     />
                 ))}
