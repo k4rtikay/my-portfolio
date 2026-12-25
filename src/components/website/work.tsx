@@ -15,7 +15,7 @@ export function Work() {
                 className="group block rounded-3xl border bg-card/70 p-4 shadow-xs transition-colors hover:border-foreground/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-5"
             >
                 <div className="flex items-center gap-2.5">
-                    <Image src={kosmicPlayLabsIcon} alt="" width={32} height={32} className="size-8 rounded-lg" />
+                    <Image src={kosmicPlayLabsIcon} alt="" width={20} height={20} className="size-5 rounded-md" />
                     <h3 className="text-[15px] font-semibold tracking-tight">Kosmic Play Labs</h3>
                     <span className="ml-auto flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
                         2026

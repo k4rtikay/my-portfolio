@@ -1,5 +1,4 @@
 import { ProjectRow } from "./project-row";
-import { FadeIn } from "./fade-in";
 import gitxhibit3 from "@/public/gitxhibit-3.png";
 import gitxhibit2 from "@/public/gitxhibit-2.png";
 import gitxhibit1 from "@/public/gitxhibit-1.png";
@@ -17,55 +16,52 @@ const projects = [
     {
         name: "GitXhibit",
         year: "2025",
-        description:
-            "AI-powered portfolio generator that creates developer portfolios from GitHub data using LLaMA 3.1 for content generation.",
+        summary: "Turn a GitHub profile into a portfolio.",
+        description: "GitXhibit pulls in your repositories and uses Llama 3.1 to draft project descriptions for your portfolio.",
         skills: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL", "Groq AI", "Octokit"],
         github: "https://github.com/k4rtikay/ai-folio",
         demo: "https://gitxhibit.vercel.app/",
-        image: [gitxhibit3, gitxhibit2, gitxhibit1],
+        images: [gitxhibit1, gitxhibit2, gitxhibit3],
         icon: gitxhibitIcon,
         wip: false,
     },
     {
         name: "Flow-Kit",
         year: "2025",
-        description:
-            "Open source React component library with animated, accessible UI components and MDX documentation.",
+        summary: "Animated React components.",
+        description: "An open-source library of accessible components with Motion animations and documentation written in MDX.",
         skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Motion"],
         github: "https://github.com/k4rtikay/ui-library",
         demo: "https://flow-kit-beta.vercel.app/",
-        image: [flowkit3, flowkit2, flowkit1],
+        images: [flowkit1, flowkit2, flowkit3],
         icon: flowKitIcon,
         wip: true,
     },
     {
         name: "HueDex",
         year: "2025",
-        description:
-            "Color palette generator that extracts colors from 600+ Pokémon sprites with Firebase auth and palette persistence.",
+        summary: "Color palettes from Pokémon sprites.",
+        description: "Pick from over 600 sprites to extract a color palette. Sign in with Firebase to save your favorites.",
         skills: ["React", "Firebase", "ColorThief", "Framer Motion", "SCSS", "Vite"],
         github: "https://github.com/k4rtikay/pokedex",
         demo: "https://huedex.netlify.app/",
-        image: [huedex3, huedex2, huedex1],
+        images: [huedex1, huedex2, huedex3],
         icon: huedexIcon,
         wip: false,
     },
 ];
 
+export type Project = (typeof projects)[number];
+
 export function Projects() {
     return (
-        <section>
-            <h2 className="font-[family-name:var(--font-fraunces)] text-lg text-foreground tracking-wider mb-6">
+        <section aria-labelledby="projects">
+            <h2 id="projects" className="mb-4 font-[family-name:var(--font-fraunces)] text-lg tracking-wider">
                 Projects
             </h2>
-            <div className="">
-                {projects.map((project, index) => (
-                    <FadeIn
-                    delay={index*0.01 + 0.2}
-                    key={project.name}
-                    >
-                        <ProjectRow project={project} index={index} />
-                    </FadeIn>
+            <div className="space-y-3">
+                {projects.map(project => (
+                    <ProjectRow key={project.name} project={project} />
                 ))}
             </div>
         </section>
