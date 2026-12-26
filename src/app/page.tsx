@@ -9,7 +9,6 @@ import {
 import { FadeIn } from "@/components/website/fade-in";
 import { Header } from "@/components/website/header";
 import { Banner } from "@/components/website/banner";
-import { HeroNotes, ProjectNotes, Sprout } from "@/components/website/margin-notes";
 
 export default function Home() {
     return (
@@ -18,15 +17,12 @@ export default function Home() {
             <Banner />
             <main className="mx-auto text-sm w-full max-w-[600px] md:max-w-content space-y-12 px-4 md:px-0 pb-10 md:pb-14">
                 <FadeIn delay={0} className="relative -mt-20 md:-mt-24">
-                    <HeroNotes />
                     <Hero />
                 </FadeIn>
                 <FadeIn delay={0.2} className="relative">
-                    <Sprout />
                     <Work />
                 </FadeIn>
                 <FadeIn delay={0.3} className="relative">
-                    <ProjectNotes />
                     <Projects />
                 </FadeIn>
                 <Activity />

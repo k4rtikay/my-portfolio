@@ -4,7 +4,6 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cloneElement, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ActivityCalendar, type Activity } from "react-activity-calendar";
-import { PeekingCat } from "./margin-notes";
 
 const heatmapTheme = {
     light: ["#e4e9ef", "#b6d9ff", "#66afff", "var(--primary)", "var(--primary-text)"],
@@ -102,7 +101,6 @@ export function HeatmapUI({ data }: { data: Activity[] }) {
 
     return (
         <section aria-labelledby="activity" className="relative">
-            <PeekingCat />
             <div className="mb-4 flex items-center justify-between">
                 <h2 id="activity" className="font-[family-name:var(--font-fraunces)] text-lg tracking-wider">
                     Activity
