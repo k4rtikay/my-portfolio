@@ -87,6 +87,17 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep section links below the fixed glass controls. */
+main h2[id] {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 :root:active-view-transition * {
   transition: none;
 }

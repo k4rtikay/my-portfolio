@@ -1,8 +1,8 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { Menu } from 'lucide-react';
+import { Activity, BriefcaseBusiness, FolderOpen, Mail, UserRound } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { useReducedMotion, type HTMLMotionProps, motion } from 'motion/react';
 
@@ -66,13 +66,139 @@ export function ProgressiveBlur({
   );
 }
 
-const glassButton = cn(
-  'pointer-events-auto grid size-11 place-items-center rounded-full border text-foreground',
-  'border-white/80 bg-white/35 shadow-[0_3px_14px_#10274714,inset_0_1px_1px_#ffffff70]',
-  'backdrop-blur-xl backdrop-saturate-150 dark:border-white/20 dark:bg-white/10',
-  'dark:shadow-[0_3px_14px_#0003,inset_0_1px_1px_#ffffff20]',
-  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring'
+const glassSurface = cn(
+  'pointer-events-auto bg-white/30 text-black/75 dark:bg-white/10 dark:text-white',
+  'inset-ring inset-ring-white/45 dark:inset-ring-white/15',
+  'shadow-[0_3px_14px_#10274714] backdrop-blur-md backdrop-saturate-150 dark:shadow-[0_3px_14px_#0003]',
+  'dark:[&_svg]:drop-shadow-[0_1px_2px_#0f172ab3]'
 );
+const glassHover = 'hover:bg-white/40 dark:hover:bg-white/15';
+const rowHeight = 38;
+
+const sections = [
+  { id: 'about', label: 'About', icon: UserRound },
+  { id: 'work', label: 'Work', icon: BriefcaseBusiness },
+  { id: 'projects', label: 'Projects', icon: FolderOpen },
+  { id: 'activity', label: 'Activity', icon: Activity },
+  { id: 'contact', label: 'Connect', icon: Mail },
+];
+
+const spring = { type: 'spring', stiffness: 340, damping: 24, mass: 0.85 } as const;
+
+function watchMotion(onChange: () => void) {
+  const query = matchMedia('(prefers-reduced-motion: reduce)');
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function Navigation() {
+  const panel = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const [links, setLinks] = useState(sections);
+  const [current, setCurrent] = useState('about');
+  const reduced = useSyncExternalStore(watchMotion,
+    () => matchMedia('(prefers-reduced-motion: reduce)').matches, () => true);
+  const transition = reduced ? { duration: 0 } : spring;
+
+  function toggle() {
+    if (open) return setOpen(false);
+
+    // Activity can be absent. Take a snapshot on open since scrolling dismisses the panel.
+    const positions = sections.flatMap(section => {
+      const target = document.getElementById(section.id);
+      return target ? [{ section, top: target.getBoundingClientRect().top }] : [];
+    });
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    // Several links can land at the same maximum scroll position.
+    const active = atBottom
+      ? positions.find(({ section, top }) => location.hash === '#' + section.id && top >= 80) ?? positions.at(-1)
+      : positions.filter(({ top }) => top <= 110).at(-1);
+    setLinks(positions.map(({ section }) => section));
+    setCurrent(active?.section.id ?? 'about');
+    setOpen(true);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    function dismissOutside(event: Event) {
+      if (!panel.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener('pointerdown', dismissOutside, options);
+    document.addEventListener('focusin', dismissOutside, options);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        trigger.current?.focus({ preventScroll: true });
+      }
+    }, options);
+    window.addEventListener('scroll', () => setOpen(false), options);
+    return () => events.abort();
+  }, [open]);
+
+  return (
+    <div className="relative size-11">
+      <motion.nav
+        ref={panel}
+        aria-label="Page sections"
+        initial={false}
+        animate={{ width: open ? 204 : 44, height: open ? 16 + links.length * rowHeight : 44 }}
+        transition={transition}
+        className={cn(glassSurface,
+          'absolute top-0 left-0 flex max-h-[calc(100dvh-2.5rem)] max-w-[calc(100vw-6rem)] flex-col overflow-hidden rounded-[22px] motion-safe:transition',
+          !open && [glassHover, 'motion-safe:active:scale-95']
+        )}
+      >
+        <button
+          ref={trigger}
+          type="button"
+          aria-label={open ? 'Close menu' : 'Menu'}
+          aria-expanded={open}
+          aria-controls="section-links"
+          onClick={toggle}
+          className="absolute inset-0 cursor-pointer rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
+        >
+          <motion.svg
+            aria-hidden="true" className="absolute top-3 left-3" width="20" height="20"
+            viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+            initial={false}
+            animate={{ opacity: open ? 0 : 1 }}
+            transition={{ duration: reduced ? 0 : 0.08, delay: reduced || open ? 0 : 0.12 }}
+          >
+            <path d="M3 5H21 M3 12H21 M3 19H21" />
+          </motion.svg>
+        </button>
+        <div id="section-links" inert={!open} className="relative m-2 min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:none]">
+          {links.map(({ id, label, icon: Icon }, i) => (
+            <motion.a
+              key={id}
+              href={`#${id}`}
+              aria-current={current === id ? 'location' : undefined}
+              onClick={() => setOpen(false)}
+              initial={false}
+              animate={{ opacity: open ? 1 : 0, y: open ? 0 : -8 }}
+              transition={reduced ? { duration: 0 } : open ? { ...spring, delay: 0.045 + i * 0.032 } : { duration: 0.09 }}
+              className={cn(
+                'flex items-center gap-2.5 rounded-xl px-3 text-sm font-medium whitespace-nowrap',
+                'dark:[text-shadow:0_1px_3px_#0f172acc,0_0_2px_#0f172a99]',
+                'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+                'text-black/70 hover:text-black/95 focus-visible:text-black/95 aria-[current=location]:text-black/95',
+                'dark:text-white/80 dark:hover:text-white dark:focus-visible:text-white dark:aria-[current=location]:text-white',
+                'motion-safe:transition-colors'
+              )}
+              style={{ height: rowHeight }}
+            >
+              <Icon aria-hidden="true" size={16} strokeWidth={1.8} />
+              {label}
+            </motion.a>
+          ))}
+        </div>
+      </motion.nav>
+    </div>
+  );
+}
 
 // Matching cubic segments let Motion interpolate the silhouette directly.
 const moon = 'M10 3 C8 10 14 16 21 14 C20 18 16 21 12 21 C7 21 3 17 3 12 C3 8 6 4 10 3 Z';
@@ -109,7 +235,8 @@ function ThemeToggle() {
       type="button"
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={toggleTheme}
-      className={cn(glassButton, 'cursor-pointer hover:bg-white/55 dark:hover:bg-white/15 motion-safe:transition motion-safe:active:scale-95')}
+      className={cn(glassSurface, glassHover, 'grid size-11 cursor-pointer place-items-center rounded-full motion-safe:transition motion-safe:active:scale-95',
+        'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring')}
     >
       <svg aria-hidden="true" className="[view-transition-name:theme-icon]" width="22" height="22" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -140,9 +267,7 @@ export function Header() {
         aria-hidden="true"
       />
       <div className="relative z-10 mx-auto flex justify-between px-4 pt-4 sm:px-6 md:max-w-content md:px-0 lg:pt-5">
-        <button type="button" className={glassButton} aria-label="Menu" disabled>
-          <Menu size={20} aria-hidden="true" />
-        </button>
+        <Navigation />
         <ThemeToggle />
       </div>
     </header>
