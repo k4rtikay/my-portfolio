@@ -20,7 +20,7 @@ export function Contact() {
                 Connect
             </h2>
 
-            <div className="text-sm space-y-2.25 mt-4 px-4 text-muted-foreground leading-loose">
+            <div className="text-sm space-y-2.25 mt-4 sm:px-4 text-muted-foreground leading-loose">
                 <p>
                     <HoverSwap
                         href={socials[3].href}

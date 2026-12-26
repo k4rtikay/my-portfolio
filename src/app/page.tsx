@@ -16,7 +16,7 @@ export default function Home() {
         <div className="mx-auto min-h-screen w-full bg-background selection:bg-primary-text selection:text-background md:max-w-frame md:bg-pane md:outline md:outline-foreground/10">
             <Header />
             <Banner />
-            <main className="mx-auto text-sm w-full max-w-[600px] md:max-w-content space-y-12 px-4 md:px-0 pb-24 md:pb-32">
+            <main className="mx-auto text-sm w-full max-w-[600px] md:max-w-content space-y-12 px-4 md:px-0 pb-10 md:pb-14">
                 <FadeIn delay={0} className="relative -mt-20 md:-mt-24">
                     <HeroNotes />
                     <Hero />
