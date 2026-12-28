@@ -9,6 +9,7 @@ import {
 import { FadeIn } from "@/components/website/fade-in";
 import { Header } from "@/components/website/header";
 import { Banner } from "@/components/website/banner";
+import { Writing } from "@/components/website/writing";
 
 export default function Home() {
     return (
@@ -24,6 +25,9 @@ export default function Home() {
                 </FadeIn>
                 <FadeIn delay={0.3} className="relative">
                     <Projects />
+                </FadeIn>
+                <FadeIn delay={0.4}>
+                    <Writing />
                 </FadeIn>
                 <Activity />
                 <FadeIn delay={0.5}>

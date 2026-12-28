@@ -1,6 +1,7 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { Activity, BriefcaseBusiness, FolderOpen, Mail, UserRound } from 'lucide-react';
+import { Activity, ArrowLeft, BriefcaseBusiness, FolderOpen, Mail, PenLine, UserRound } from 'lucide-react';
+import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
@@ -79,6 +80,7 @@ const sections = [
   { id: 'about', label: 'About', icon: UserRound },
   { id: 'work', label: 'Work', icon: BriefcaseBusiness },
   { id: 'projects', label: 'Projects', icon: FolderOpen },
+  { id: 'writing', label: 'Writing', icon: PenLine },
   { id: 'activity', label: 'Activity', icon: Activity },
   { id: 'contact', label: 'Connect', icon: Mail },
 ];
@@ -256,7 +258,7 @@ function ThemeToggle() {
   );
 }
 
-export function Header() {
+export function Header({ back }: { back?: { href: string; label: string } }) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-60 h-20">
       <ProgressiveBlur
@@ -267,7 +269,12 @@ export function Header() {
         aria-hidden="true"
       />
       <div className="relative z-10 mx-auto flex justify-between px-4 pt-4 sm:px-6 md:max-w-content md:px-0 lg:pt-5">
-        <Navigation />
+        {back ? (
+          <Link href={back.href} className={cn(glassSurface, glassHover, 'flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium')}>
+            <ArrowLeft size={16} aria-hidden="true" />
+            {back.label}
+          </Link>
+        ) : <Navigation />}
         <ThemeToggle />
       </div>
     </header>

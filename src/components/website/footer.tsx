@@ -1,8 +1,16 @@
 import { Meadow } from "./meadow";
+import { twilightFilter } from "./cloud-palette";
 
 export function Footer() {
     return (
         <footer className="relative isolate h-[clamp(14rem,9rem+22vw,19rem)] text-center">
+            <svg width="0" height="0" className="absolute" aria-hidden="true">
+                <defs>
+                    <filter id="cloud-dusk" colorInterpolationFilters="sRGB">
+                        <feColorMatrix type="matrix" values={twilightFilter} />
+                    </filter>
+                </defs>
+            </svg>
             <Meadow />
             <div className="relative pt-2">
                 <p className="inline-flex items-center gap-2 font-semibold text-[1.375rem] text-primary-text">

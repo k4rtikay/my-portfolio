@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import styles from "./banner.module.css";
-import { twilightFilter } from "./cloud-palette";
 import type { createCloudRenderer } from "./cloud-renderer";
 
 export function CloudSky() {
@@ -115,13 +114,6 @@ export function CloudSky() {
 
     return (
         <div ref={sky} className={styles.sky}>
-            <svg width="0" height="0" className="absolute" aria-hidden="true">
-                <defs>
-                    <filter id="cloud-dusk" colorInterpolationFilters="sRGB">
-                        <feColorMatrix type="matrix" values={twilightFilter} />
-                    </filter>
-                </defs>
-            </svg>
             <div ref={clouds} className={styles.clouds}>
                 <span /><span /><span /><span /><span />
             </div>
