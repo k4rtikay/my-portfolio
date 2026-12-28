@@ -5,7 +5,9 @@ export function About() {
         <section className="w-full">
             <div className="space-y-4 text-pretty text-muted-foreground leading-relaxed">
                 <p>
-                    <span className="text-foreground">I engineer the physical web.</span> I am a frontend developer obsessed with interaction design, turning complex motion physics and raw UI concepts into seamless Next.js applications.
+                    <span className="text-foreground">I’m a final-year Electronics and Communication Engineering student with a background in frontend development.</span>{" "}
+                    I enjoy building software that feels intuitive to use, and I’m equally curious about how it works under the hood.
+                    Lately, I’ve been spending more time exploring backend engineering, distributed systems and AI.
                 </p>
                 <p className="flex w-fit items-center gap-3 rounded-3xl border-2 border-dotted border-foreground/20 px-4 py-3 text-sm leading-relaxed text-foreground/85">
                     <Kaomoji />
