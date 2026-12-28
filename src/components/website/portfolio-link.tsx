@@ -13,7 +13,7 @@ export function PortfolioLink() {
                     <Link
                         href="/"
                         aria-label="Go to portfolio"
-                        className="pointer-events-auto size-11 rounded-full shadow-xs ring-1 ring-white/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition-transform motion-safe:active:scale-95"
+                        className="pointer-events-auto size-11 rounded-full shadow-xs ring-1 ring-(--glass-rim) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:transition-transform motion-safe:active:scale-95"
                     >
                         <Image src={selfie} alt="" sizes="44px" className="size-full rounded-full object-cover object-[50%_44%]" />
                     </Link>

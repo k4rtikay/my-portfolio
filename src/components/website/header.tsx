@@ -68,12 +68,12 @@ export function ProgressiveBlur({
 }
 
 const glassSurface = cn(
-  'pointer-events-auto bg-white/30 text-black/75 dark:bg-white/10 dark:text-white',
-  'inset-ring inset-ring-white/45 dark:inset-ring-white/15',
-  'shadow-[0_3px_14px_#10274714] backdrop-blur-md backdrop-saturate-150 dark:shadow-[0_3px_14px_#0003]',
-  'dark:[&_svg]:drop-shadow-[0_1px_2px_#0f172ab3]'
+  'pointer-events-auto bg-(--glass-surface) text-(--glass-ink)',
+  'inset-ring inset-ring-(--glass-rim)',
+  'shadow-[0_3px_14px_var(--glass-shadow)] backdrop-blur-md backdrop-saturate-150',
+  'dark:[&_svg]:drop-shadow-[0_1px_2px_var(--background)]'
 );
-const glassHover = 'hover:bg-white/40 dark:hover:bg-white/15';
+const glassHover = 'hover:bg-(--glass-hover)';
 const rowHeight = 38;
 
 const sections = [
@@ -184,10 +184,9 @@ function Navigation() {
               transition={reduced ? { duration: 0 } : open ? { ...spring, delay: 0.045 + i * 0.032 } : { duration: 0.09 }}
               className={cn(
                 'flex items-center gap-2.5 rounded-xl px-3 text-sm font-medium whitespace-nowrap',
-                'dark:[text-shadow:0_1px_3px_#0f172acc,0_0_2px_#0f172a99]',
+                'dark:[text-shadow:0_1px_3px_var(--background)]',
                 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
-                'text-black/70 hover:text-black/95 focus-visible:text-black/95 aria-[current=location]:text-black/95',
-                'dark:text-white/80 dark:hover:text-white dark:focus-visible:text-white dark:aria-[current=location]:text-white',
+                'text-(--glass-link) hover:text-(--glass-link-active) focus-visible:text-(--glass-link-active) aria-[current=location]:text-(--glass-link-active)',
                 'motion-safe:transition-colors'
               )}
               style={{ height: rowHeight }}

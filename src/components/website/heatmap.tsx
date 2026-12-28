@@ -5,10 +5,8 @@ import { useTheme } from "next-themes";
 import { cloneElement, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ActivityCalendar, type Activity } from "react-activity-calendar";
 
-const heatmapTheme = {
-    light: ["#e4e9ef", "#b6d9ff", "#66afff", "var(--primary)", "var(--primary-text)"],
-    dark: ["#212832", "#103d70", "#075db4", "var(--primary)", "var(--primary-text)"],
-};
+const activityLevels = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
+const heatmapTheme = { light: activityLevels, dark: activityLevels };
 
 const emptySubscribe = () => () => {};
 const dayFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });

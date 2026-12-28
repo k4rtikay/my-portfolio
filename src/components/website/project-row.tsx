@@ -67,7 +67,7 @@ function Screenshots({ project, reduced }: { project: Project; reduced: boolean 
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-y-2">
                 <div className="flex gap-2">
-                    <motion.a variants={reduced ? undefined : action} href={project.demo} target="_blank" rel="noopener noreferrer" className={`${linkButton} border-primary/15 bg-primary/10 text-primary-text hover:bg-primary/15`}>
+                    <motion.a variants={reduced ? undefined : action} href={project.demo} target="_blank" rel="noopener noreferrer" className={`${linkButton} border-transparent bg-primary text-primary-foreground hover:bg-primary/85`}>
                         Live demo <ArrowUpRight className="max-[360px]:hidden" size={15} aria-hidden="true" />
                     </motion.a>
                     <motion.a variants={reduced ? undefined : action} href={project.github} target="_blank" rel="noopener noreferrer" className={`${linkButton} bg-card hover:bg-muted`}>

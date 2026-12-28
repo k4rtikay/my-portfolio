@@ -5,7 +5,7 @@ import { About } from "./about";
 export function Hero() {
     return (
         <section aria-labelledby="intro">
-            <div className="relative size-24 rounded-full shadow-xs after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_2px_3px_-1px_rgb(255_255_255/0.65)] md:size-28">
+            <div className="relative size-24 rounded-full shadow-xs after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_2px_3px_-1px_var(--glass-highlight)] md:size-28">
                 <Image
                     src={selfie}
                     alt=""
