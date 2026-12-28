@@ -1,6 +1,6 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { Activity, ArrowLeft, BriefcaseBusiness, FolderOpen, Mail, PenLine, UserRound } from 'lucide-react';
+import { Activity, BriefcaseBusiness, ChevronLeft, FolderOpen, Mail, PenLine, UserRound } from 'lucide-react';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -258,7 +258,7 @@ function ThemeToggle() {
   );
 }
 
-export function Header({ back }: { back?: { href: string; label: string } }) {
+export function Header({ back, children }: { back?: { href: string; label: string }; children?: React.ReactNode }) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-60 h-20">
       <ProgressiveBlur
@@ -270,11 +270,10 @@ export function Header({ back }: { back?: { href: string; label: string } }) {
       />
       <div className="relative z-10 mx-auto flex justify-between px-4 pt-4 sm:px-6 md:max-w-content md:px-0 lg:pt-5">
         {back ? (
-          <Link href={back.href} className={cn(glassSurface, glassHover, 'flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium')}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            {back.label}
+          <Link href={back.href} aria-label={`Back to ${back.label}`} className={cn(glassSurface, glassHover, 'grid size-11 place-items-center rounded-full motion-safe:transition motion-safe:active:scale-95')}>
+            <ChevronLeft size={22} aria-hidden="true" />
           </Link>
-        ) : <Navigation />}
+        ) : children ?? <Navigation />}
         <ThemeToggle />
       </div>
     </header>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatDate, posts } from "@/content/blog";
+import { SeeMore } from "./see-more";
 
 export function PostList({ entries }: { entries: typeof posts }) {
     return (
@@ -21,13 +22,11 @@ export function PostList({ entries }: { entries: typeof posts }) {
 export function Writing() {
     return (
         <section aria-labelledby="writing">
-            <div className="mb-1 flex items-center justify-between">
-                <h2 id="writing" className="text-lg font-semibold tracking-tight">Writing</h2>
-                {posts.length > 3 && (
-                    <Link href="/blog" className="text-sm text-primary-text">View all →</Link>
-                )}
-            </div>
+            <h2 id="writing" className="mb-1 text-lg font-semibold tracking-tight">Writing</h2>
             <PostList entries={posts.slice(0, 3)} />
+            <div className="flex justify-end">
+                <SeeMore />
+            </div>
         </section>
     );
 }

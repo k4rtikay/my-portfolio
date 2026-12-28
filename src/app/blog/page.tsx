@@ -1,4 +1,5 @@
 import { Header } from "@/components/website/header";
+import { PortfolioLink } from "@/components/website/portfolio-link";
 import { PostList } from "@/components/website/writing";
 import { posts } from "@/content/blog";
 
@@ -10,7 +11,9 @@ export const metadata = {
 export default function Blog() {
     return (
         <>
-            <Header back={{ href: "/#writing", label: "Portfolio" }} />
+            <Header>
+                <PortfolioLink />
+            </Header>
             <h1 className="mb-4 text-3xl font-semibold tracking-tight">Writing</h1>
             <PostList entries={posts} />
         </>
