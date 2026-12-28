@@ -5,7 +5,7 @@ export function Footer() {
         <footer className="relative isolate h-[clamp(14rem,9rem+22vw,19rem)] text-center">
             <Meadow />
             <div className="relative pt-2">
-                <p className="inline-flex items-center gap-2 font-[family-name:var(--font-fraunces)] text-[1.375rem] text-primary-text">
+                <p className="inline-flex items-center gap-2 font-semibold text-[1.375rem] text-primary-text">
                     Thanks for stopping by!
                     <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none">
                         <path d="M10 21C9 18 1 11 2 6C3 1 9 3 11 10C15 3 22 2 22 8C22 13 14 17 10 21Z"

@@ -12,7 +12,7 @@
 - The site uses Next.js App Router, React 19, and TypeScript. Compose sections in `src/app/page.tsx`. Root providers, fonts, metadata, and analytics live in `src/app/layout.tsx`.
 - Keep portfolio sections in `src/components/website` and reusable primitives in `src/components/ui`. Use the `@/` import alias and `cn` from `@/lib/utils` for conditional classes.
 - Prefer server components. Keep browser interactions and Motion animations in client components. GitHub activity is fetched on the server with hourly revalidation and an empty-data fallback.
-- Use Tailwind v4 and the light and dark theme tokens in `src/app/globals.css`. Static assets live in `public` and Tegaki handwriting data lives in `src/fonts`.
+- Use Tailwind v4 and the light and dark theme tokens in `src/app/globals.css`. Static assets live in `public`.
 
 ## Verification
 

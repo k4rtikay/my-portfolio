@@ -123,7 +123,7 @@ main h2[id] {
 
 @supports not (view-transition-name: root) {
   @media (prefers-reduced-motion: no-preference) {
-    body, .text-foreground, .text-muted-foreground, .bg-background, [data-tegaki="root"] {
+    body, .text-foreground, .text-muted-foreground, .bg-background {
       transition: color 180ms ease-in-out, background-color 180ms ease-in-out, filter 180ms ease-in-out;
     }
   }
@@ -193,7 +193,6 @@ body {
   --container-frame: 680px;
   --container-content: calc(var(--container-frame) - 2 * 24px);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
 

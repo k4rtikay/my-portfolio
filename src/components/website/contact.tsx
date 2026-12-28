@@ -9,7 +9,7 @@ export function Contact() {
 
     return (
         <section aria-labelledby="contact">
-            <h2 className="font-[family-name:var(--font-fraunces)] text-lg text-foreground tracking-wider mb-4" id="contact">
+            <h2 className="font-semibold text-lg text-foreground tracking-tight mb-4" id="contact">
                 Connect
             </h2>
 

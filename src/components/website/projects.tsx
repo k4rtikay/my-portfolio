@@ -56,7 +56,7 @@ export type Project = (typeof projects)[number];
 export function Projects() {
     return (
         <section aria-labelledby="projects">
-            <h2 id="projects" className="mb-4 font-[family-name:var(--font-fraunces)] text-lg tracking-wider">
+            <h2 id="projects" className="mb-4 font-semibold text-lg tracking-tight">
                 Projects
             </h2>
             <div className="space-y-3">

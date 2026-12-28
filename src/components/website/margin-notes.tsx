@@ -14,7 +14,7 @@ export function HeroNotes() {
     return (
         <>
             <svg {...ink} viewBox="0 0 144 100" className={`${margin} top-11 right-[calc(100%+24px)] w-[124px]`}>
-                <text x="13" y="76" transform="rotate(-9 13 76)" fill="currentColor" stroke="none" fontSize="21" className="font-[family-name:var(--font-fraunces)]">
+                <text x="13" y="76" transform="rotate(-9 13 76)" fill="currentColor" stroke="none" fontSize="21" className="font-sans">
                     that’s me!
                 </text>
                 <path d="M66 46C74 23 107 9 137 15M126 6Q131 12 139 15L126 21" />
@@ -54,7 +54,7 @@ export function Sprout() {
 export function ProjectNotes() {
     return (
         <svg {...ink} viewBox="0 0 144 100" className={`${margin} top-5 left-[calc(100%+24px)] w-[124px]`}>
-            <text x="31" y="25" transform="rotate(7 31 25)" fill="currentColor" stroke="none" fontSize="20" className="font-[family-name:var(--font-fraunces)]">
+            <text x="31" y="25" transform="rotate(7 31 25)" fill="currentColor" stroke="none" fontSize="20" className="font-sans">
                 take a peek
             </text>
             <path d="M91 46C89 70 41 85 7 73M17 67L5 73L15 83" />

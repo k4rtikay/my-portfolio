@@ -1,6 +1,5 @@
 import Image from "next/image";
 import selfie from "../../../public/sky-selfie.png";
-import TegakiFont from "../ui/tegaki-font";
 import { About } from "./about";
 
 export function Hero() {
@@ -18,7 +17,7 @@ export function Hero() {
             </div>
             <h1 id="intro" aria-label="Hi, I’m Kartikeya" className="mt-3 mb-2 flex items-center gap-2 text-2xl font-semibold tracking-tight">
                 Hi, I’m
-                <TegakiFont />
+                <span className="text-primary-text">Kartikeya</span>
             </h1>
             <About />
         </section>

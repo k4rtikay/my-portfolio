@@ -102,7 +102,7 @@ export function HeatmapUI({ data }: { data: Activity[] }) {
     return (
         <section aria-labelledby="activity" className="relative">
             <div className="mb-4 flex items-center justify-between">
-                <h2 id="activity" className="font-[family-name:var(--font-fraunces)] text-lg tracking-wider">
+                <h2 id="activity" className="font-semibold text-lg tracking-tight">
                     Activity
                 </h2>
                 <a

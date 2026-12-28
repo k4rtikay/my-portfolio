@@ -5,7 +5,7 @@ import kosmicPlayLabsIcon from "@/public/kosmic-play-labs-icon.png";
 export function Work() {
     return (
         <section aria-labelledby="work">
-            <h2 id="work" className="mb-4 font-[family-name:var(--font-fraunces)] text-lg tracking-wider">
+            <h2 id="work" className="mb-4 font-semibold text-lg tracking-tight">
                 Work
             </h2>
             <a
