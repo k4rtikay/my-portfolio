@@ -111,6 +111,25 @@ main h2[id] {
   animation-timing-function: ease-in-out;
 }
 
+::view-transition-group(.shared-title) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.shared-title),
+::view-transition-new(.shared-title) {
+  height: 100%;
+  animation-duration: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}
+
 /* Keep the live icon visible throughout its Motion morph. */
 ::view-transition-group(theme-icon),
 ::view-transition-new(theme-icon) {

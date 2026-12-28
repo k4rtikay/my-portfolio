@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Header } from "@/components/website/header";
+import { SharedTitle } from "@/components/website/shared-title";
 import { formatDate, posts } from "@/content/blog";
 
 export function generateStaticParams() {
@@ -16,12 +17,14 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
 }
 
 export default async function Article({ params }: PageProps<"/blog/[slug]">) {
-    const { title, published, Content } = getPost((await params).slug);
+    const { slug, title, published, Content } = getPost((await params).slug);
     return (
         <>
             <Header back={{ href: "/blog", label: "Writing" }} />
             <article>
-                <h1 className="mb-2 text-3xl font-semibold tracking-tight text-pretty">{title}</h1>
+                <h1 className="mb-2 text-3xl font-semibold tracking-tight text-pretty">
+                    <SharedTitle name={`post-${slug}`}>{title}</SharedTitle>
+                </h1>
                 <time dateTime={published} className="text-sm text-muted-foreground tabular-nums">
                     {formatDate(published)}
                 </time>
