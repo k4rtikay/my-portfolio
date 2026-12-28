@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) {
+    .entrance {
+        /* Sample the original Motion spring (stiffness 200, damping 25) every 20ms. */
+        animation: enter 400ms linear(
+            0, 0.03387, 0.11483, 0.2193, 0.33148,
+            0.44133, 0.5429, 0.63309, 0.71074, 0.77592,
+            0.82947, 0.87262, 0.90675, 0.93329, 0.95356,
+            0.96875, 0.97992, 0.98795, 0.99358, 0.99739, 1
+        ) backwards;
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
