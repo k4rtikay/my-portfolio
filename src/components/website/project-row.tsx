@@ -1,13 +1,12 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Github } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { ProjectActions } from "./project-actions";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "./projects";
-
-const linkButton = "inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium whitespace-nowrap shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-3 sm:text-[13px]";
 
 // Percentage offsets scale the travel with the content's rendered height.
 function reveal(scale: number, y: string, mass: number, damping: number, delay: number): Variants {
@@ -28,73 +27,13 @@ const preview = reveal(0.95, "-3%", 1.4, 31, 0.075);
 const action = reveal(0.95, "-25%", 0.7, 12, 0.2);
 const pill = (index: number) => reveal(0.9, "-40%", 0.7, 12, 0.055 + Math.min(index, 5) * 0.012);
 
-function Screenshots({ project, reduced }: { project: Project; reduced: boolean }) {
-    const track = useRef<HTMLDivElement>(null);
-    const [index, setIndex] = useState(0);
-    const count = project.images.length;
-
-    function goTo(next: number) {
-        const strip = track.current;
-        if (strip) strip.scrollTo({ left: next * strip.clientWidth });
-    }
-
-    return (
-        <motion.div variants={reduced ? undefined : preview} role="group" aria-label={`${project.name} screenshots`} className="mt-4 origin-top">
-            <div
-                ref={track}
-                tabIndex={0}
-                role="group"
-                aria-label="Screenshots"
-                className="flex snap-x snap-mandatory overflow-x-auto rounded-xl border [scrollbar-width:none] focus-visible:outline-ring motion-safe:scroll-smooth"
-                onScroll={({ currentTarget }) => {
-                    setIndex(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth));
-                }}
-                onKeyDown={event => {
-                    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-                    event.preventDefault();
-                    goTo(index + (event.key === "ArrowRight" ? 1 : -1));
-                }}
-            >
-                {project.images.map((image, i) => (
-                    <Image
-                        key={image.src}
-                        src={image}
-                        alt={`${project.name} screenshot ${i + 1} of ${count}`}
-                        sizes="(max-width: 600px) 90vw, (min-width: 768px) 590px, 558px"
-                        className="aspect-[2/1] w-full shrink-0 snap-center object-contain"
-                    />
-                ))}
-            </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-y-2">
-                <div className="flex gap-2">
-                    <motion.a variants={reduced ? undefined : action} href={project.demo} target="_blank" rel="noopener noreferrer" className={`${linkButton} border-transparent bg-primary text-primary-foreground hover:bg-primary/85`}>
-                        Live demo <ArrowUpRight className="max-[360px]:hidden" size={15} aria-hidden="true" />
-                    </motion.a>
-                    <motion.a variants={reduced ? undefined : action} href={project.github} target="_blank" rel="noopener noreferrer" className={`${linkButton} bg-card hover:bg-muted`}>
-                        <Github className="max-[360px]:hidden" size={14} aria-hidden="true" /> GitHub
-                    </motion.a>
-                </div>
-                <motion.div variants={reduced ? undefined : action} className="-mr-2 ml-auto flex items-center">
-                    <button type="button" className="grid size-9 cursor-pointer place-items-center rounded-full hover:bg-muted disabled:cursor-default disabled:opacity-30" aria-label="Previous screenshot" disabled={index === 0} onClick={() => goTo(index - 1)}>
-                        <ChevronLeft size={16} />
-                    </button>
-                    <span aria-live="polite" className="text-xs tabular-nums text-muted-foreground">{index + 1} / {count}</span>
-                    <button type="button" className="grid size-9 cursor-pointer place-items-center rounded-full hover:bg-muted disabled:cursor-default disabled:opacity-30" aria-label="Next screenshot" disabled={index === count - 1} onClick={() => goTo(index + 1)}>
-                        <ChevronRight size={16} />
-                    </button>
-                </motion.div>
-            </div>
-        </motion.div>
-    );
-}
-
 export function ProjectRow({ project }: { project: Project }) {
     const [open, setOpen] = useState(false);
     const panelId = useId();
     const reduced = !!useReducedMotion();
 
     return (
-        <article className="rounded-3xl border bg-card/70 shadow-xs transition-colors hover:border-foreground/20">
+        <article className="rounded-3xl border bg-card/70 shadow-xs transition-colors hover:border-foreground/20 md:hidden">
             <h3>
                 <button
                     type="button"
@@ -152,7 +91,12 @@ export function ProjectRow({ project }: { project: Project }) {
                                         </motion.li>
                                     ))}
                                 </ul>
-                                <Screenshots project={project} reduced={reduced} />
+                                <motion.div variants={reduced ? undefined : preview} className="mt-4 origin-top">
+                                    <Image src={project.image} alt={`${project.name} preview`} sizes="(max-width: 600px) 90vw, 558px" className="w-full rounded-xl border" />
+                                </motion.div>
+                                <motion.div variants={reduced ? undefined : action} className="mt-3">
+                                    <ProjectActions project={project} />
+                                </motion.div>
                             </motion.div>
                         </motion.div>
                     )}

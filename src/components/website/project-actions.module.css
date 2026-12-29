@@ -1,0 +1,15 @@
+.control {
+    background-image: linear-gradient(var(--button-sheen), transparent 85%);
+    box-shadow:
+        inset 0 1px var(--button-rim),
+        inset 0 -1px var(--button-base),
+        0 1px 2px var(--button-shadow);
+}
+
+.secondary {
+    background-image: linear-gradient(var(--button-rim), transparent 85%);
+}
+
+.control:active {
+    box-shadow: inset 0 1px 2px var(--button-base);
+}

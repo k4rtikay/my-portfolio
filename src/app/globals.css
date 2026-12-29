@@ -18,6 +18,10 @@
   --primary: #171717;
   --primary-text: var(--primary);
   --primary-foreground: var(--card);
+  --button-sheen: rgb(255 255 255 / 4%);
+  --button-rim: rgb(255 255 255 / 8%);
+  --button-base: rgb(0 0 0 / 10%);
+  --button-shadow: rgb(0 0 0 / 6%);
   --glass-shadow: rgb(0 0 0 / 8%);
   --glass-ink: rgb(0 0 0 / 75%);
   --glass-surface: rgb(255 255 255 / 30%);
@@ -180,6 +184,9 @@ body {
   --popover-foreground: oklch(0.985 0 0);
   --primary: #fafafa;
   --primary-foreground: var(--background);
+  --button-sheen: rgb(255 255 255 / 40%);
+  --button-base: rgb(0 0 0 / 6%);
+  --button-shadow: rgb(0 0 0 / 12%);
   --glass-shadow: rgb(0 0 0 / 20%);
   --glass-ink: var(--primary);
   --glass-surface: rgb(255 255 255 / 10%);
