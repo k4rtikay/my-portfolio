@@ -1,3 +1,4 @@
+import type { posts } from "@/content/blog";
 import { authorName, profiles, siteUrl } from "@/lib/site";
 
 const homepage = `${siteUrl}/`;
@@ -28,3 +29,22 @@ export const homeSchema = {
         website,
     ],
 };
+
+export function articleSchema(post: (typeof posts)[number]) {
+    const url = `${siteUrl}/blog/${post.slug}`;
+    return {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: post.description,
+        url,
+        datePublished: post.published,
+        inLanguage: "en",
+        image: `${url}/social.png`,
+        author,
+        publisher: website.publisher,
+        isPartOf: { "@id": website["@id"] },
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    };
+}

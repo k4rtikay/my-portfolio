@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/json-ld";
+import { articleSchema } from "@/lib/structured-data";
 import { Header } from "@/components/website/header";
 import { SharedTitle } from "@/components/website/shared-title";
 import { formatDate, posts } from "@/content/blog";
@@ -21,9 +23,11 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
 }
 
 export default async function Article({ params }: PageProps<"/blog/[slug]">) {
-    const { slug, title, published, Content } = getPost((await params).slug);
+    const post = getPost((await params).slug);
+    const { slug, title, published, Content } = post;
     return (
         <>
+            <JsonLd data={articleSchema(post)} />
             <Header back={{ href: "/blog", label: "Writing" }} />
             <article>
                 <h1 className="mb-2 text-3xl font-semibold tracking-tight text-pretty">
