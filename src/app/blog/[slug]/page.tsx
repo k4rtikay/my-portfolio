@@ -25,7 +25,7 @@ export default async function Article({ params }: PageProps<"/blog/[slug]">) {
                 <h1 className="mb-2 text-3xl font-semibold tracking-tight text-pretty">
                     <SharedTitle name={`post-${slug}`}>{title}</SharedTitle>
                 </h1>
-                <time dateTime={published} className="text-sm text-muted-foreground tabular-nums">
+                <time dateTime={published} className="font-mono text-sm tracking-tight text-muted-foreground">
                     {formatDate(published)}
                 </time>
                 <div className="mt-8 space-y-5 text-base leading-7 text-pretty">

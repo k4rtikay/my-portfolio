@@ -107,7 +107,7 @@ export function HeatmapUI({ data }: { data: Activity[] }) {
             <h2 id="activity" className="mb-4 font-semibold text-lg tracking-tight">
                 Activity
             </h2>
-            <div className="rounded-[22px] bg-muted/60 p-1">
+            <div className="rounded-[22px] bg-muted/60 p-1 font-mono tracking-tight">
                 <div className="rounded-[18px] border bg-card p-3 shadow-xs">
                     <ContributionGrid>
                         <ActivityCalendar
@@ -129,7 +129,7 @@ export function HeatmapUI({ data }: { data: Activity[] }) {
                         />
                     </ContributionGrid>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-2 pb-1 text-xs text-muted-foreground">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-2 pb-1 text-xs text-muted-foreground max-[360px]:text-[11px]">
                     <span>{total.toLocaleString("en-US")} {total === 1 ? "contribution" : "contributions"}</span>
                     <div className="flex items-center gap-[3px]">
                         <span className="mr-1">Less</span>

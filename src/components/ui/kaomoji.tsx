@@ -51,7 +51,7 @@ export function Kaomoji() {
             ref={face}
             aria-hidden="true"
             viewBox="0 0 56 24"
-            className={`${styles.face} h-6 w-14 shrink-0 overflow-visible text-foreground`}
+            className={`${styles.face} ml-1.5 inline-block h-[18px] w-[42px] overflow-visible align-middle text-foreground`}
             fill="none"
             stroke="currentColor"
             strokeWidth="1.6"

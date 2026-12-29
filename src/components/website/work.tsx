@@ -16,7 +16,7 @@ export function Work() {
                 <Image src={kosmicPlayLabsIcon} alt="" width={20} height={20} className="size-5 rounded-[4px]" />
                 <div className="flex items-center gap-2">
                     <h3 className="text-[15px] font-semibold tracking-tight">Kosmic Play Labs</h3>
-                    <span className="ml-auto text-xs tabular-nums text-muted-foreground">2026</span>
+                    <span className="ml-auto font-mono text-xs tracking-tight text-muted-foreground">2026</span>
                 </div>
                 <p className="col-start-2 mt-1 text-[13px] font-medium">
                     Frontend Developer <span className="font-normal text-muted-foreground">· Contract · Remote</span>

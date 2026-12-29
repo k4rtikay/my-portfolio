@@ -62,14 +62,14 @@ export function Projects() {
                                 <h3 className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
                                     <Image src={project.icon} alt="" width={20} height={20} className="size-5 rounded-[4px]" />
                                     {project.name}
-                                    {project.wip && <Badge variant="secondary" className="text-[10px] tracking-wide">WIP</Badge>}
-                                    <span className="ml-auto text-xs font-normal tabular-nums text-muted-foreground">{project.year}</span>
+                                    {project.wip && <Badge variant="secondary" className="font-mono text-[10px] tracking-wide">WIP</Badge>}
+                                    <span className="ml-auto font-mono text-xs font-normal text-muted-foreground">{project.year}</span>
                                 </h3>
                                 <p className="mt-2 text-pretty leading-[1.45] text-muted-foreground">{project.description}</p>
                             </div>
                         </div>
                         <div className="flex items-center justify-between gap-3 px-2 pt-2 pb-1">
-                            <p className="pl-1 text-xs text-muted-foreground">
+                            <p className="pl-1 font-mono text-xs tracking-tight text-muted-foreground max-[360px]:text-[11px]">
                                 {project.skills.slice(0, 2).join(" · ")}
                                 <span className="hidden md:inline"> · {project.skills.slice(2, 4).join(" · ")}</span>
                             </p>

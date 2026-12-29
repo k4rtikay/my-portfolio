@@ -10,7 +10,7 @@ export function PostList({ entries }: { entries: typeof posts }) {
                 <li key={post.slug}>
                     <Link href={`/blog/${post.slug}`} className="flex min-h-11 items-baseline justify-between gap-4 py-3 text-sm font-medium transition-colors hover:text-primary-text focus-visible:text-primary-text">
                         <SharedTitle name={`post-${post.slug}`}>{post.title}</SharedTitle>
-                        <time dateTime={post.published} className="shrink-0 text-xs font-normal text-muted-foreground tabular-nums">
+                        <time dateTime={post.published} className="shrink-0 font-mono text-xs font-normal tracking-tight text-muted-foreground">
                             {formatDate(post.published)}
                         </time>
                     </Link>
