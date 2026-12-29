@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import kosmicPlayLabsIcon from "@/public/kosmic-play-labs-icon.png";
 
@@ -12,20 +11,17 @@ export function Work() {
                 href="https://www.kosmicplaylabs.site"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-3xl border bg-card/70 p-4 shadow-xs transition-colors hover:border-foreground/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-5"
+                className="grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
-                <div className="flex items-center gap-2.5">
-                    <Image src={kosmicPlayLabsIcon} alt="" width={20} height={20} className="size-5 rounded-[4px]" />
+                <Image src={kosmicPlayLabsIcon} alt="" width={20} height={20} className="size-5 rounded-[4px]" />
+                <div className="flex items-center gap-2">
                     <h3 className="text-[15px] font-semibold tracking-tight">Kosmic Play Labs</h3>
-                    <span className="ml-auto flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
-                        2026
-                        <ArrowUpRight aria-hidden="true" className="size-4 group-hover:text-primary-text" />
-                    </span>
+                    <span className="ml-auto text-xs tabular-nums text-muted-foreground">2026</span>
                 </div>
-                <p className="mt-3 text-[13px] font-medium">
+                <p className="col-start-2 mt-1 text-[13px] font-medium">
                     Frontend Developer <span className="font-normal text-muted-foreground">· Contract · Remote</span>
                 </p>
-                <p className="mt-1 text-pretty leading-relaxed text-muted-foreground max-[360px]:text-[13px]">
+                <p className="col-start-2 mt-1.5 text-pretty leading-relaxed text-muted-foreground max-[360px]:text-[13px]">
                     Built a marketing site and set up a CMS for an indie mobile game studio.
                 </p>
             </a>

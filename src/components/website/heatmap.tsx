@@ -19,14 +19,19 @@ function ContributionGrid({ children }: { children: ReactNode }) {
         const scroller = grid.current?.querySelector(".react-activity-calendar__scroll-container");
         if (!scroller) return;
         scroller.scrollLeft = scroller.scrollWidth;
+        let atLatest = true;
 
         function updateEdges() {
             if (!scroller) return;
+            atLatest = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1;
             scroller.toggleAttribute("data-more-left", scroller.scrollLeft > 1);
-            scroller.toggleAttribute("data-more-right", scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 1);
+            scroller.toggleAttribute("data-more-right", !atLatest);
         }
         updateEdges();
-        const observer = new ResizeObserver(updateEdges);
+        const observer = new ResizeObserver(() => {
+            if (atLatest) scroller.scrollLeft = scroller.scrollWidth;
+            updateEdges();
+        });
         observer.observe(scroller);
         scroller.addEventListener("scroll", updateEdges);
         return () => {
@@ -55,7 +60,7 @@ function ContributionGrid({ children }: { children: ReactNode }) {
     return (
         <div
             ref={grid}
-            className="relative text-muted-foreground [&>article]:mx-auto"
+            className="relative text-muted-foreground"
             onPointerOver={event => { if (event.pointerType === "mouse") inspect(event.target); }}
             onPointerLeave={event => { if (event.pointerType === "mouse") setTip(null); }}
             onClick={event => inspect(event.target)}
@@ -96,6 +101,7 @@ export function HeatmapUI({ data }: { data: Activity[] }) {
     const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
     if (!data?.length) return null;
+    const total = data.reduce((sum, day) => sum + day.count, 0);
 
     return (
         <section aria-labelledby="activity" className="relative">
@@ -115,24 +121,38 @@ export function HeatmapUI({ data }: { data: Activity[] }) {
                     <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
             </div>
-            <div className="rounded-3xl border bg-card/70 p-4 shadow-xs">
-                <ContributionGrid>
-                    <ActivityCalendar
-                        data={data}
-                        fontSize={12}
-                        blockSize={8.5}
-                        blockMargin={2.2}
-                        blockRadius={2.2}
-                        colorScheme={mounted && resolvedTheme === "light" ? "light" : "dark"}
-                        theme={heatmapTheme}
-                        labels={{ totalCount: "{{count}} contributions" }}
-                        renderBlock={(block, { date, count }) => cloneElement(block, {
-                            tabIndex: date === data[data.length - 1].date ? 0 : -1,
-                            role: "img",
-                            "aria-label": `${count} contribution${count === 1 ? "" : "s"} on ${dayFormat.format(new Date(date))}`,
-                        })}
-                    />
-                </ContributionGrid>
+            <div className="rounded-[22px] bg-muted/60 p-1">
+                <div className="rounded-[18px] border bg-card p-3 shadow-xs">
+                    <ContributionGrid>
+                        <ActivityCalendar
+                            className="min-w-full"
+                            data={data}
+                            fontSize={12}
+                            blockSize={8.5}
+                            blockMargin={2.2}
+                            blockRadius={2.2}
+                            colorScheme={mounted && resolvedTheme === "light" ? "light" : "dark"}
+                            theme={heatmapTheme}
+                            showTotalCount={false}
+                            showColorLegend={false}
+                            renderBlock={(block, { date, count }) => cloneElement(block, {
+                                tabIndex: date === data[data.length - 1].date ? 0 : -1,
+                                role: "img",
+                                "aria-label": `${count} contribution${count === 1 ? "" : "s"} on ${dayFormat.format(new Date(date))}`,
+                            })}
+                        />
+                    </ContributionGrid>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-2 pb-1 text-xs text-muted-foreground">
+                    <span>{total.toLocaleString("en-US")} {total === 1 ? "contribution" : "contributions"}</span>
+                    <div className="flex items-center gap-[3px]">
+                        <span className="mr-1">Less</span>
+                        {activityLevels.map(color => (
+                            <span key={color} className="size-[9px] rounded-[2px] inset-ring inset-ring-foreground/10" style={{ backgroundColor: color }} />
+                        ))}
+                        <span className="ml-1">More</span>
+                    </div>
+                </div>
             </div>
         </section>
     );

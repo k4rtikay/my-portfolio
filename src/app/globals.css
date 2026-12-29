@@ -258,7 +258,7 @@ body {
   outline: none;
 }
 
-.react-activity-calendar__footer {
-  align-items: center;
-  margin-top: 4px;
+.react-activity-calendar__calendar {
+  min-width: 100%;
+  height: auto;
 }
