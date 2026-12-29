@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { siteUrl } from "@/lib/site";
+import { authorName, siteUrl, twitter } from "@/lib/site";
 
-export const homeTitle = "Kartikeya | Software Engineer";
+export const homeTitle = `${authorName} | Software Engineer`;
 export const homeDescription =
     "I’m Kartikeya, a final-year engineering student with a background in frontend development, exploring backend engineering, distributed systems and AI.";
 
@@ -29,12 +29,12 @@ export function pageMetadata({ path, title, description, published }: PageInfo):
         openGraph: {
             ...social,
             url,
-            siteName: "Kartikeya",
+            siteName: authorName,
             locale: "en_US",
             ...(published
                 ? { type: "article", publishedTime: published, authors: [siteUrl] }
                 : { type: "website" }),
         },
-        twitter: { ...social, card: "summary_large_image", creator: "@br1dge_" },
+        twitter: { ...social, card: "summary_large_image", creator: `@${twitter}` },
     };
 }

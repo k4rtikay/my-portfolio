@@ -1,5 +1,6 @@
 "use client";
 
+import { github, profiles, twitter } from "@/lib/site";
 import { Github, Mail, Twitter } from "lucide-react";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { HoverSwap, pillSpring } from "./hover-swap";
@@ -32,8 +33,8 @@ export function Contact() {
                         <HoverSwap
                             icon={<Twitter size={15} className="text-primary" />}
                             label="Twitter"
-                            detail="@br1dge_"
-                            href="https://twitter.com/br1dge_"
+                            detail={`@${twitter}`}
+                            href={profiles.twitter}
                             avatar
                         />
                     </p>
@@ -42,8 +43,8 @@ export function Contact() {
                         <HoverSwap
                             icon={<Github size={15} />}
                             label="GitHub"
-                            detail="@k4rtikay"
-                            href="https://github.com/k4rtikay"
+                            detail={`@${github}`}
+                            href={profiles.github}
                             avatar
                         />
                     </p>

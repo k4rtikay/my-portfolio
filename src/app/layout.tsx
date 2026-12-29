@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
-import { siteUrl } from "@/lib/site";
+import { authorName, siteUrl } from "@/lib/site";
 import { homeDescription, homeTitle } from "@/lib/metadata";
 import "./globals.css";
 
@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: homeTitle,
-    template: "%s | Kartikeya",
+    template: `%s | ${authorName}`,
   },
   description: homeDescription,
-  authors: [{ name: "Kartikeya", url: siteUrl }],
-  creator: "Kartikeya",
+  authors: [{ name: authorName, url: siteUrl }],
+  creator: authorName,
 };
 
 export default function RootLayout({
