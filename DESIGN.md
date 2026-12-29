@@ -1,22 +1,19 @@
 # Kartikeya’s portfolio
 
-The main redesign on `redesign-v2` is complete. Keep the first view quiet so the portrait, introduction and work stand out. The clouds and meadow provide the illustration and most of the ambient movement. Read [AGENTS.md](AGENTS.md) for the development and verification workflow.
+The redesign, performance and accessibility audits, and SEO priorities 1–4 are complete. Read [AGENTS.md](AGENTS.md) for development and verification instructions.
 
-## Next priorities
+## Release checklist
 
-### 1. Performance audit
+- On the preview deployment, check the homepage, Writing and a post in both themes. Test the 768px frame transition, keyboard focus, reduced motion and the empty Activity fallback.
+- After deployment to `https://kmisra.dev`, verify HTTPS and host redirects, canonical URLs, the favicon, robots.txt and sitemap.xml. Confirm that social crawlers can fetch each preview.
+- Verify the domain in Google Search Console, submit the sitemap and inspect indexing. Validate article structured data and social cards. Run a production Lighthouse SEO audit and monitor Core Web Vitals as field data becomes available.
 
-- Start with a production build. Record the device, browser, viewport, throttling and cache state so measurements can be repeated. Prioritize mobile and compare with desktop.
-- Measure initial load, layout shifts and interaction latency. Inspect the network waterfall for JavaScript, fonts, artwork and project previews. Check what loads before the footer enters view.
-- Profile idle frames, cloud slicing, scrolling between scenes, theme switching and opening project cards. Check whether the canvas and meadow stop doing unnecessary work offscreen, in a hidden tab and with reduced motion.
-- Rank bottlenecks by measured impact. Repeat the same tests after each fix and compare results. Preserve the feel of the interactions and the static fallback when WebGL is unavailable.
+## Publishing and discovery
 
-### 2. SEO, responsive layout and accessibility review
-
-- **SEO and sharing.** Review the rendered title, description, heading structure and crawlable links. Verify the canonical URL, indexing directives, favicon and social previews against the public site.
-- **Responsive layout.** Check narrow phones, the 768px frame transition, wide desktops and zoomed layouts in both themes. Look for clipped controls, horizontal overflow, awkward wrapping and section headings hidden by the fixed header.
-- **Accessibility.** Walk the page with a keyboard and screen reader. Check focus order, Escape and focus return, link names, touch targets, glass contrast over changing backgrounds and reduced motion. Exercise the project gallery, Activity tooltips and Connect pills. Repeat navigation with Activity unavailable.
-- Document reproducible issues and retest fixes in both themes. Keep the unused import in `accordion.tsx` on the cleanup list. Check asset references before removing unused files.
+- Keep the public name **Kartikeya** and title **Software Engineer**. Preserve the personal, technically curious voice. Keep unreleased work private.
+- Add published articles to [the post collection](src/content/blog/index.ts) with a unique slug, title, description, publication date and TSX component. Put the newest first. The collection drives the listings, article routes, sitemap, metadata and previews. RSS is deferred.
+- [Page metadata](src/lib/metadata.ts) sets canonical URLs and Open Graph and X cards. [Structured data](src/lib/structured-data.ts) links the homepage Person and WebSite to each BlogPosting. Omit the portrait from Person and keep the GitHub and X profiles in [site.ts](src/lib/site.ts).
+- [Social previews](src/lib/social-image.ts) render 1200 × 630 PNGs at build time. Use the banner clouds, white Inter text, fine framing lines and dotted margins. Keep the portrait out of the cards. Check long titles and thumbnail legibility.
 
 ## Current design
 
@@ -28,8 +25,8 @@ The main redesign on `redesign-v2` is complete. Keep the first view quiet so the
 
 ### Layout and motion
 
-- **Typography.** Keep Inter, intentional sizes and weights, muted secondary text, `text-pretty`, relaxed paragraph leading, and tabular numbers. Use semibold Inter with tight tracking for the section headings. Avoid a generic type reset.
-- **Color.** The Apple-inspired blue is `#007AFF` in light mode and `#0A84FF` in dark mode. Small accent text uses `#0059BD` and `#70B7FF`. Use [theme tokens](src/app/globals.css). The orange and violet experiments have been superseded.
+- **Typography.** Use self-hosted Inter with `cv11`, `ss03`, `cv05` and `cv06`. Keep headings semibold and tightly tracked. Use monospace for dates and compact metadata. Match the OpenType settings in the social renderer when changing the font.
+- **Color.** Use the monochrome [theme tokens](src/app/globals.css) for text, controls and the contribution graph. The sky, meadow and project artwork carry the color.
 - **Layout.** Mobile first, with 16px content gutters and an edge-to-edge banner. At 768px and above, the continuous frame is 680px with 24px gutters and a 632px content column. This supersedes the original 600px main. The pane is slightly lighter than the dotted margins. Keep the frame square, with fine borders and no heavy shadow.
 - **Margins.** Leave the dotted desktop margins clear. The [original SVG doodles](src/components/website/margin-notes.tsx) are intentionally unmounted. Keep the source available if the design changes.
 - **Motion.** Kartikeya likes playful motion with a purpose, modest scale changes, and a little spring. Preserve stillness between actions. Test timing by using the page. The theme switch felt slow at 360ms, while the original 260ms project reveal felt rushed.
@@ -42,14 +39,9 @@ The menu button expands directly into a 204px-wide list with icons. Use color to
 
 ### Content
 
-| Section | Current direction |
-| --- | --- |
-| Hero | Use `public/sky-selfie.png`, 96px on phones and 112px on desktop. A soft inset top highlight and tiny lower shadow give depth without a ring. Use 24px semibold Inter for “Hi, I’m Kartikeya” with the name in accent blue. Preserve the existing bio. |
-| Interests | A rounded dotted box hugs the 14px text. Natural wrapping avoids excessive empty space. The monochrome SVG kaomoji has pink cheeks and picks a different action every 3.5 seconds. Blink, wave, happy squint with a double bounce, and curious tilt have relative weights 35/30/20/15. |
-| Work | A single linked Kosmic Play Labs card. Keep role, remote contract details, and brief marketing site and CMS description visible. No expansion needed. |
-| Projects | Independent expandable cards for GitXhibit, Flow-Kit, and HueDex. Keep one-line summaries, the WIP badge, tech pills, swipeable screenshots, arrow keys, and separate demo and GitHub buttons. No internal divider. Content emerges from the trigger at roughly 85–95% scale. The preview settles more heavily than the pills and buttons. |
-| Card styling | Work and Projects share generous rounding, a fine border, restrained shadow, and 20px logos with an explicit 4px radius. The theme’s 8px medium radius clipped the artwork. |
-| Activity | Keep the blue GitHub graph static. Several wave and ripple timings were tried and removed. Preserve recent weeks first, edge fades, profile link, hover/tap/keyboard tooltips, hourly server refresh, and the empty-data fallback. |
-| Connect | Keep the conversational layout above the meadow. The email, Twitter and GitHub pills spring open to reveal the address or handle and avatar. Preserve the icon labels and keyboard and touch access. |
-
-Extra kaomoji reactions are optional after the audits. Keep the existing idle actions until there is a reason to change them.
+- **Intro.** Keep the overlapping portrait, “Hi, I’m Kartikeya” heading, engineering bio and right-aligned interests with the animated kaomoji.
+- **Work.** Keep the linked Kosmic Play Labs entry compact, with the role, contract details and project summary visible.
+- **Projects.** Stack the screenshot above the description on phones and place it beside the copy on desktop. Give each project a single preview with descriptive alt text in the enlarged dialog. Preserve Escape and focus return. Keep the year and WIP badge outside the heading, with demo and GitHub links below the card content.
+- **Writing.** Show up to three titles and dates on the homepage. Include descriptions on `/blog` only. Preserve shared title transitions and the All writing and Portfolio links below each article.
+- **Activity.** Keep the contribution grid static with keyboard, hover and touch tooltips. Refresh hourly on the server. Hide the section and menu link when data is unavailable.
+- **Connect.** Keep the conversational layout and spring-loaded email, Twitter and GitHub pills above the meadow. Preserve keyboard and touch access.
