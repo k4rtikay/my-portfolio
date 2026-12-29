@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUpRight, Github } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cloneElement, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ActivityCalendar, type Activity } from "react-activity-calendar";
@@ -105,22 +104,9 @@ export function HeatmapUI({ data }: { data: Activity[] }) {
 
     return (
         <section aria-labelledby="activity" className="relative">
-            <div className="mb-4 flex items-center justify-between">
-                <h2 id="activity" className="font-semibold text-lg tracking-tight">
-                    Activity
-                </h2>
-                <a
-                    href="https://github.com/k4rtikay"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="View k4rtikay on GitHub"
-                    className="flex items-center gap-1.5 rounded-md py-1 text-[13px] font-medium text-muted-foreground transition-colors hover:text-primary-text focus-visible:outline-ring"
-                >
-                    <Github size={15} aria-hidden="true" />
-                    @k4rtikay
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-            </div>
+            <h2 id="activity" className="mb-4 font-semibold text-lg tracking-tight">
+                Activity
+            </h2>
             <div className="rounded-[22px] bg-muted/60 p-1">
                 <div className="rounded-[18px] border bg-card p-3 shadow-xs">
                     <ContributionGrid>

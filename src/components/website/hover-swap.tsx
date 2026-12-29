@@ -48,7 +48,7 @@ export function HoverSwap({ icon, label, detail, href, avatar }: HoverSwapProps)
                 "peer relative inline-flex items-center gap-1.5 overflow-hidden whitespace-nowrap border text-[13px] font-medium leading-none shadow-xs",
                 "@max-[21.5rem]:gap-1 @max-[21.5rem]:px-2 @max-[21.5rem]:text-xs",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:transition-colors",
-                open ? "h-8 border-primary/20 bg-primary/10 px-3 text-primary-text" : "h-7 border-foreground/10 bg-card/70 px-2.5 text-foreground",
+                open ? "h-8 border-primary/15 bg-accent dark:bg-primary/15 px-3 text-primary-text" : "h-7 border-foreground/10 bg-card/70 px-2.5 text-foreground",
             )}
         >
             <motion.span aria-hidden="true" layout={reduced ? false : "position"} transition={transition} className="relative grid size-4 place-items-center">

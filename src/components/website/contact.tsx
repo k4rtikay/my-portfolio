@@ -14,7 +14,7 @@ export function Contact() {
             </h2>
 
             <LayoutGroup>
-                <div className="@container space-y-2.5 text-sm text-muted-foreground sm:px-4">
+                <div className="@container space-y-2.5 text-sm text-muted-foreground">
                     <p className="flex min-h-9 flex-wrap items-center gap-x-1.5 gap-y-2">
                         <HoverSwap
                             icon={<Mail size={15} className="text-primary" />}
