@@ -1,3 +1,5 @@
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articleSchema } from "@/lib/structured-data";
@@ -40,6 +42,16 @@ export default async function Article({ params }: PageProps<"/blog/[slug]">) {
                     <Content />
                 </div>
             </article>
+            <nav aria-label="Article navigation" className="mt-8 flex justify-between border-t border-border pt-2 text-sm text-muted-foreground">
+                <Link href="/blog" className="flex min-h-11 items-center gap-1.5 hover:text-primary-text focus-visible:text-primary-text">
+                    <ArrowLeft size={15} aria-hidden="true" />
+                    All writing
+                </Link>
+                <Link href="/" className="flex min-h-11 items-center gap-1.5 hover:text-primary-text focus-visible:text-primary-text">
+                    Portfolio
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+            </nav>
         </>
     );
 }
