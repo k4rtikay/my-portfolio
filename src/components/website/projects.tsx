@@ -13,7 +13,7 @@ const projects = [
     {
         name: "GitXhibit",
         year: "2025",
-        description: "GitXhibit pulls in your repositories and uses Llama 3.1 to draft project descriptions for your portfolio.",
+        description: "Turn your GitHub repositories into portfolio-ready project descriptions using Llama 3.1.",
         skills: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL", "Groq AI", "Octokit"],
         github: "https://github.com/k4rtikay/ai-folio",
         demo: "https://gitxhibit.vercel.app/",
@@ -25,7 +25,7 @@ const projects = [
     {
         name: "Flow-Kit",
         year: "2025",
-        description: "An open-source library of accessible components with Motion animations and documentation written in MDX.",
+        description: "An open-source React component library with accessible interactions, Motion animations, and MDX documentation.",
         skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Motion"],
         github: "https://github.com/k4rtikay/ui-library",
         demo: "https://flow-kit-beta.vercel.app/",
@@ -37,7 +37,7 @@ const projects = [
     {
         name: "HueDex",
         year: "2025",
-        description: "Pick from over 600 sprites to extract a color palette. Sign in with Firebase to save your favorites.",
+        description: "A color palette generator that extracts colors from over 600 Pokémon sprites and lets you save your favorites.",
         skills: ["React", "Firebase", "ColorThief", "Framer Motion", "SCSS", "Vite"],
         github: "https://github.com/k4rtikay/pokedex",
         demo: "https://huedex.netlify.app/",
