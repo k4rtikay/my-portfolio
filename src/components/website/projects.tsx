@@ -18,6 +18,7 @@ const projects = [
         github: "https://github.com/k4rtikay/ai-folio",
         demo: "https://gitxhibit.vercel.app/",
         image: gitxhibit1,
+        imageAlt: "GitXhibit’s homepage with a GitHub username field, a Generate button and a sample portfolio.",
         icon: gitxhibitIcon,
         wip: false,
     },
@@ -29,6 +30,7 @@ const projects = [
         github: "https://github.com/k4rtikay/ui-library",
         demo: "https://flow-kit-beta.vercel.app/",
         image: flowkit1,
+        imageAlt: "Flow-Kit’s Pinned List example with two pinned tasks above the remaining items.",
         icon: flowKitIcon,
         wip: true,
     },
@@ -40,6 +42,7 @@ const projects = [
         github: "https://github.com/k4rtikay/pokedex",
         demo: "https://huedex.netlify.app/",
         image: huedex1,
+        imageAlt: "Five overlapping HueDex cards pairing Pokémon sprites with their color palettes.",
         icon: huedexIcon,
         wip: false,
     },
@@ -57,7 +60,7 @@ export function Projects() {
                 {projects.map(project => (
                     <article key={project.name} className="rounded-[22px] bg-muted/60 p-1">
                         <div className="grid grid-cols-1 items-start gap-4 rounded-[18px] border bg-card p-3 shadow-xs md:grid-cols-[15rem_1fr] md:gap-5 md:pr-5">
-                            <ProjectPreview name={project.name} image={project.image} />
+                            <ProjectPreview name={project.name} image={project.image} imageAlt={project.imageAlt} />
                             <div className="pb-1 md:pt-1 md:pb-0">
                                 <div className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
                                     <Image src={project.icon} alt="" width={20} height={20} className="size-5 rounded-[4px]" />

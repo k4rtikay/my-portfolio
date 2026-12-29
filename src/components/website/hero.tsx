@@ -8,7 +8,7 @@ export function Hero() {
             <div className="relative size-24 rounded-full shadow-xs after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_2px_3px_-1px_var(--glass-highlight)] md:size-28">
                 <Image
                     src={selfie}
-                    alt=""
+                    alt="Kartikeya"
                     preload
                     placeholder="blur"
                     sizes="(min-width: 768px) 112px, 96px"

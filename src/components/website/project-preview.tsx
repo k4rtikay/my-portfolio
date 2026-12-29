@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Project } from "./projects";
 
-export function ProjectPreview({ name, image }: Pick<Project, "name" | "image">) {
+export function ProjectPreview({ name, image, imageAlt }: Pick<Project, "name" | "image" | "imageAlt">) {
     const dialog = useRef<HTMLDialogElement>(null);
     const [expanded, setExpanded] = useState(false);
 
@@ -32,7 +32,7 @@ export function ProjectPreview({ name, image }: Pick<Project, "name" | "image">)
                     if (event.target === event.currentTarget) dialog.current?.close();
                 }}
             >
-                {expanded && <Image src={image} alt={`${name} screenshot`} sizes="(max-width: 1280px) 90vw, 1152px" className="max-h-[85dvh] w-full object-contain" />}
+                {expanded && <Image src={image} alt={imageAlt} sizes="(max-width: 1280px) 90vw, 1152px" className="max-h-[85dvh] w-full object-contain" />}
                 <button type="button" aria-label="Close preview" className="absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full bg-card/90 shadow-sm backdrop-blur-md hover:bg-card" onClick={() => dialog.current?.close()}>
                     <X size={16} />
                 </button>
