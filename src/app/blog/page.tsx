@@ -3,11 +3,15 @@ import { PortfolioLink } from "@/components/website/portfolio-link";
 import { PostList } from "@/components/website/writing";
 import { SharedTitle } from "@/components/website/shared-title";
 import { posts } from "@/content/blog";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = {
     title: "Writing",
-    description: "Notes on software engineering, things I’m building, and what I’m learning along the way.",
-    alternates: { canonical: "/blog" },
+    ...pageMetadata({
+        path: "/blog",
+        title: "Writing | Kartikeya",
+        description: "Notes on software engineering, things I’m building, and what I’m learning along the way.",
+    }),
 };
 
 export default function Blog() {

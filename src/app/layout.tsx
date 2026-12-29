@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "@/lib/site";
+import { homeDescription, homeTitle } from "@/lib/metadata";
 import "./globals.css";
 
 const inter = localFont({
@@ -14,11 +15,12 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Kartikeya | Software Engineer",
+    default: homeTitle,
     template: "%s | Kartikeya",
   },
-  description:
-    "I’m Kartikeya, a final-year engineering student with a background in frontend development, exploring backend engineering, distributed systems and AI.",
+  description: homeDescription,
+  authors: [{ name: "Kartikeya", url: siteUrl }],
+  creator: "Kartikeya",
 };
 
 export default function RootLayout({

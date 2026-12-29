@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/website/header";
 import { SharedTitle } from "@/components/website/shared-title";
 import { formatDate, posts } from "@/content/blog";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
     return posts.map(({ slug }) => ({ slug }));
@@ -15,8 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
     const post = getPost((await params).slug);
     return {
         title: post.title,
-        description: post.description,
-        alternates: { canonical: `/blog/${post.slug}` },
+        ...pageMetadata({ ...post, path: `/blog/${post.slug}` }),
     };
 }
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { homeDescription, homeTitle, pageMetadata } from "@/lib/metadata";
 import {
     Hero,
     Projects,
@@ -12,9 +12,7 @@ import { Header } from "@/components/website/header";
 import { Banner } from "@/components/website/banner";
 import { Writing } from "@/components/website/writing";
 
-export const metadata: Metadata = {
-    alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata({ path: "/", title: homeTitle, description: homeDescription });
 
 export default function Home() {
     return (
