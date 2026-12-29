@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces, Vibur } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
+import { authorName, siteUrl } from "@/lib/site";
+import { homeDescription, homeTitle } from "@/lib/metadata";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "../../public/fonts/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-inter",
 });
 
-const fraunces = Vibur({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal"],
-  variable: "--font-fraunces",
-});
-
 export const metadata: Metadata = {
-  title: "Kartikeya",
-  description: "Design engineer crafting interfaces and experiences.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: homeTitle,
+    template: `%s | ${authorName}`,
+  },
+  description: homeDescription,
+  authors: [{ name: authorName, url: siteUrl }],
+  creator: authorName,
 };
 
 export default function RootLayout({
@@ -27,9 +29,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${fraunces.variable}`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    // Keep the root crossfade active alongside React's shared title transitions.
+    <html lang="en" style={{ viewTransitionName: "root" }} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className={inter.variable}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
         <Analytics />

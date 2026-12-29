@@ -9,26 +9,39 @@
   --border: oklch(0.922 0 0);
   --accent: oklch(0.97 0 0);
   --radius: 0.625rem;
-  --background: oklch(96.715% 0.00011 271.152);
-  --foreground: oklch(23.075% 0.00003 271.152);
+  --background: oklch(96.715% 0 0);
+  --foreground: oklch(23.075% 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);  
+  --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #F59E0B;
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: #171717;
+  --primary-text: var(--primary);
+  --primary-foreground: var(--card);
+  --button-sheen: rgb(255 255 255 / 4%);
+  --button-rim: rgb(255 255 255 / 8%);
+  --button-base: rgb(0 0 0 / 10%);
+  --button-shadow: rgb(0 0 0 / 6%);
+  --glass-shadow: rgb(0 0 0 / 8%);
+  --glass-ink: rgb(0 0 0 / 75%);
+  --glass-surface: rgb(255 255 255 / 30%);
+  --glass-hover: rgb(255 255 255 / 40%);
+  --glass-rim: rgb(255 255 255 / 45%);
+  --glass-link: rgb(0 0 0 / 70%);
+  --glass-link-active: rgb(0 0 0 / 95%);
+  --glass-highlight: rgb(255 255 255 / 65%);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted-foreground: oklch(45.409% 0.00128 14.986);
+  --muted-foreground: oklch(45.409% 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --input: oklch(0.922 0 0);
-  --ring: oklch(74.759% 0.10395 75.978);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --ring: var(--primary);
+  --chart-1: #ebebeb;
+  --chart-2: #c4c4c4;
+  --chart-3: #919191;
+  --chart-4: #575757;
+  --chart-5: var(--primary);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -41,6 +54,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-pane: color-mix(in srgb, var(--background) 35%, var(--card));
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
@@ -66,6 +80,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -84,23 +99,106 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep section links below the fixed glass controls. */
+main h2[id] {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:root:active-view-transition * {
+  transition: none;
+}
+
+::view-transition-group(root) {
+  animation-duration: 180ms;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-group(.shared-title) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.shared-title),
+::view-transition-new(.shared-title) {
+  height: 100%;
+  animation-duration: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}
+
+/* Keep the live icon visible throughout its Motion morph. */
+::view-transition-group(theme-icon),
+::view-transition-new(theme-icon) {
+  animation: none;
+}
+
+::view-transition-old(theme-icon) {
+  display: none;
+}
+
+@supports not (view-transition-name: root) {
+  @media (prefers-reduced-motion: no-preference) {
+    body, .text-foreground, .text-muted-foreground, .bg-background {
+      transition: color 180ms ease-in-out, background-color 180ms ease-in-out, filter 180ms ease-in-out;
+    }
+  }
+}
+
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss03", "cv05", "cv06";
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+:where(.font-mono, code, pre, kbd, samp) {
+  font-feature-settings: normal;
+}
+
+@media (min-width: 48rem) {
+  body {
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--foreground) 12%, transparent) 0.8px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: center top;
+  }
+}
 
 .dark {
-  --background: oklch(18.22% 0.00002 271.152);
-  --foreground: oklch(92.657% 0.00658 106.778);
+  --background: oklch(18.22% 0 0);
+  --foreground: oklch(92.657% 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: #F59E0B;
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: #fafafa;
+  --primary-foreground: var(--background);
+  --button-sheen: rgb(255 255 255 / 40%);
+  --button-base: rgb(0 0 0 / 6%);
+  --button-shadow: rgb(0 0 0 / 12%);
+  --glass-shadow: rgb(0 0 0 / 20%);
+  --glass-ink: var(--primary);
+  --glass-surface: rgb(255 255 255 / 10%);
+  --glass-hover: rgb(255 255 255 / 15%);
+  --glass-rim: rgb(255 255 255 / 15%);
+  --glass-link: rgb(255 255 255 / 80%);
+  --glass-link-active: var(--primary);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -110,15 +208,14 @@ body {
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
+  --ring: var(--primary);
+  --chart-1: #292929;
+  --chart-2: #525252;
+  --chart-3: #888888;
+  --chart-4: #bcbcbc;
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
@@ -137,34 +234,36 @@ body {
 }
 
 @theme {
+  --container-frame: 680px;
+  --container-content: calc(var(--container-frame) - 2 * 24px);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
 
 
-.heatmap-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
+.react-activity-calendar__scroll-container {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black var(--left-edge, 0px), black calc(100% - var(--right-edge, 0px)), transparent);
 }
 
-.heatmap-scroll:hover {
-  scrollbar-color: oklch(0.5 0 0 / 0.2) transparent;
+.react-activity-calendar__scroll-container[data-more-left] {
+  --left-edge: 20px;
 }
 
-.heatmap-scroll::-webkit-scrollbar {
-  height: 4px;
+.react-activity-calendar__scroll-container[data-more-right] {
+  --right-edge: 20px;
 }
 
-.heatmap-scroll::-webkit-scrollbar-track {
-  background: transparent;
+.react-activity-calendar rect[data-date] {
+  scroll-margin-inline: 20px;
 }
 
-.heatmap-scroll::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 2px;
+.react-activity-calendar rect[data-date]:is(:hover, :focus-visible) {
+  stroke: var(--foreground) !important;
+  outline: none;
 }
 
-.heatmap-scroll:hover::-webkit-scrollbar-thumb {
-  background: oklch(0.5 0 0 / 0.2);
+.react-activity-calendar__calendar {
+  min-width: 100%;
+  height: auto;
 }
