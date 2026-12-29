@@ -2,7 +2,7 @@ import { Kaomoji } from "@/components/ui/kaomoji";
 
 export function About() {
     return (
-        <section className="w-full">
+        <div className="w-full">
             <div className="space-y-3 text-pretty text-muted-foreground leading-relaxed">
                 <p>
                     <span className="text-foreground">I’m a final-year Electronics and Communication Engineering student with a background in frontend development.</span>{" "}
@@ -13,6 +13,6 @@ export function About() {
                     Books · Anime · Hoops · <span className="whitespace-nowrap">Retro games<Kaomoji /></span>
                 </p>
             </div>
-        </section>
+        </div>
     );
 }

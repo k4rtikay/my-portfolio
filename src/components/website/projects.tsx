@@ -59,12 +59,12 @@ export function Projects() {
                         <div className="grid grid-cols-1 items-start gap-4 rounded-[18px] border bg-card p-3 shadow-xs md:grid-cols-[15rem_1fr] md:gap-5 md:pr-5">
                             <ProjectPreview name={project.name} image={project.image} />
                             <div className="pb-1 md:pt-1 md:pb-0">
-                                <h3 className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
+                                <div className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
                                     <Image src={project.icon} alt="" width={20} height={20} className="size-5 rounded-[4px]" />
-                                    {project.name}
+                                    <h3>{project.name}</h3>
                                     {project.wip && <Badge variant="secondary" className="font-mono text-[10px] tracking-wide">WIP</Badge>}
                                     <span className="ml-auto font-mono text-xs font-normal text-muted-foreground">{project.year}</span>
-                                </h3>
+                                </div>
                                 <p className="mt-2 text-pretty leading-[1.45] text-muted-foreground">{project.description}</p>
                             </div>
                         </div>
