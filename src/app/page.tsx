@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { homeSchema } from "@/lib/structured-data";
 import { homeDescription, homeTitle, pageMetadata } from "@/lib/metadata";
 import {
     Hero,
@@ -17,6 +19,7 @@ export const metadata = pageMetadata({ path: "/", title: homeTitle, description:
 export default function Home() {
     return (
         <div id="about" className="mx-auto min-h-screen w-full bg-pane selection:bg-primary-text selection:text-background md:max-w-frame md:outline md:outline-foreground/10">
+            <JsonLd data={homeSchema} />
             <Header />
             <Banner />
             <main className="mx-auto text-sm w-full max-w-[600px] md:max-w-content space-y-12 px-4 md:px-0 pb-10 md:pb-14">
