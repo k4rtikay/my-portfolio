@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,8 +11,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Kartikeya",
-  description: "Design engineer crafting interfaces and experiences.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Kartikeya | Software Engineer",
+    template: "%s | Kartikeya",
+  },
+  description:
+    "I’m Kartikeya, a final-year engineering student with a background in frontend development, exploring backend engineering, distributed systems and AI.",
 };
 
 export default function RootLayout({

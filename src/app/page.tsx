@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
     Hero,
     Projects,
@@ -10,6 +11,10 @@ import { FadeIn } from "@/components/website/fade-in";
 import { Header } from "@/components/website/header";
 import { Banner } from "@/components/website/banner";
 import { Writing } from "@/components/website/writing";
+
+export const metadata: Metadata = {
+    alternates: { canonical: "/" },
+};
 
 export default function Home() {
     return (

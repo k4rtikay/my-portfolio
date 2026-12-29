@@ -5,8 +5,9 @@ import { SharedTitle } from "@/components/website/shared-title";
 import { posts } from "@/content/blog";
 
 export const metadata = {
-    title: "Writing | Kartikeya",
-    description: "Notes on frontend development and interaction design by Kartikeya.",
+    title: "Writing",
+    description: "Notes on software engineering, things I’m building, and what I’m learning along the way.",
+    alternates: { canonical: "/blog" },
 };
 
 export default function Blog() {

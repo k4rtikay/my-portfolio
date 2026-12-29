@@ -13,7 +13,11 @@ function getPost(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
     const post = getPost((await params).slug);
-    return { title: `${post.title} | Kartikeya`, description: post.description };
+    return {
+        title: post.title,
+        description: post.description,
+        alternates: { canonical: `/blog/${post.slug}` },
+    };
 }
 
 export default async function Article({ params }: PageProps<"/blog/[slug]">) {
