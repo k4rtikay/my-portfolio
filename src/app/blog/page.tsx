@@ -23,7 +23,7 @@ export default function Blog() {
             <h1 className="mb-4 text-3xl font-semibold tracking-tight">
                 <SharedTitle name="writing">Writing</SharedTitle>
             </h1>
-            <PostList entries={posts} />
+            <PostList entries={posts} showDescriptions />
         </>
     );
 }

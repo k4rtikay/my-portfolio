@@ -3,7 +3,7 @@ import { formatDate, posts } from "@/content/blog";
 import { SeeMore } from "./see-more";
 import { SharedTitle } from "./shared-title";
 
-export function PostList({ entries }: { entries: typeof posts }) {
+export function PostList({ entries, showDescriptions = false }: { entries: typeof posts; showDescriptions?: boolean }) {
     return (
         <ul className="divide-y divide-border">
             {entries.map(post => (
@@ -14,6 +14,11 @@ export function PostList({ entries }: { entries: typeof posts }) {
                             {formatDate(post.published)}
                         </time>
                     </Link>
+                    {showDescriptions && (
+                        <p className="pb-4 text-sm leading-relaxed text-pretty text-muted-foreground">
+                            {post.description}
+                        </p>
+                    )}
                 </li>
             ))}
         </ul>
