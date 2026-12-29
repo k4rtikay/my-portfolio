@@ -13,7 +13,7 @@ import { Writing } from "@/components/website/writing";
 
 export default function Home() {
     return (
-        <div id="about" className="mx-auto min-h-screen w-full bg-background selection:bg-primary-text selection:text-background md:max-w-frame md:bg-pane md:outline md:outline-foreground/10">
+        <div id="about" className="mx-auto min-h-screen w-full bg-pane selection:bg-primary-text selection:text-background md:max-w-frame md:outline md:outline-foreground/10">
             <Header />
             <Banner />
             <main className="mx-auto text-sm w-full max-w-[600px] md:max-w-content space-y-12 px-4 md:px-0 pb-10 md:pb-14">

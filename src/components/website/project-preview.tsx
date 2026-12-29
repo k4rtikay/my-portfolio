@@ -15,13 +15,13 @@ export function ProjectPreview({ name, image }: Pick<Project, "name" | "image">)
                 type="button"
                 aria-label={`Enlarge ${name} preview`}
                 aria-haspopup="dialog"
-                className="relative aspect-[16/10] cursor-zoom-in overflow-hidden rounded-xl border focus-visible:outline-offset-4 focus-visible:outline-ring"
+                className="relative w-full aspect-[16/10] cursor-zoom-in overflow-hidden rounded-xl border focus-visible:outline-offset-4 focus-visible:outline-ring"
                 onClick={() => {
                     setExpanded(true);
                     dialog.current?.showModal();
                 }}
             >
-                <Image src={image} alt="" fill sizes="300px" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-[1.03]" />
+                <Image src={image} alt="" fill sizes="(min-width: 768px) 240px, (min-width: 600px) 534px, calc(100vw - 66px)" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-[1.03]" />
             </button>
             <dialog
                 ref={dialog}
