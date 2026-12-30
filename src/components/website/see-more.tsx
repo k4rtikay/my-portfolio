@@ -15,7 +15,6 @@ export function SeeMore() {
     return (
         <MotionLink
             href="/blog"
-            aria-label="See more writing"
             className="inline-flex min-h-11 items-center overflow-hidden pl-6 text-sm font-medium text-primary-text"
             initial="rest"
             animate="rest"
@@ -27,7 +26,7 @@ export function SeeMore() {
                 variants={{ rest: { x: 0 }, reveal: { x: -20 } }}
                 transition={transition}
             >
-                See more
+                All writing
                 <motion.span
                     aria-hidden="true"
                     className="absolute left-full ml-1"
