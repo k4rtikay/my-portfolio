@@ -30,7 +30,7 @@ const projects = [
         github: "https://github.com/k4rtikay/ui-library",
         demo: "https://flow-kit-beta.vercel.app/",
         image: flowkit1,
-        imageAlt: "Flow-Kit’s Pinned List example with two pinned tasks above the remaining items.",
+        imageAlt: "Flow-Kit’s documentation introduction with a component sidebar and cards highlighting copy-paste usage, Motion, and accessibility.",
         icon: flowKitIcon,
         wip: true,
     },
